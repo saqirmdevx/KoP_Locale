@@ -571,17 +571,20 @@ const _getSpellDescriptionLang = (
     case SpellList.FLIN_BACKSTEP: {
       const arrowCount = FlinAbilityData.BACKSTEP_ARROW_COUNT
       const arrowDamage = getDamage(FlinAbilityData.BACKSTEP_ARROW_DAMAGE_MOD * damage, Shared.DamageTypes.PHYSICAL)
+      const slowPerArrow = getMovementSpeedValue(`${fixed(FlinAbilityData.BACKSTEP_SLOW_PER_ARROW * 100, 0)}%`)
+      const slowMax = getMovementSpeedValue(`${fixed(FlinAbilityData.BACKSTEP_SLOW_PER_ARROW * arrowCount * 100, 0)}%`)
+      const slowDuration = getMovementSpeedDuration(FlinAbilityData.BACKSTEP_SLOW_DURATION)
 
       return {
-        en: `Flin <c:dash>leaps</c:dash> backward and simultaneously fires ${arrowCount} arrows in a cone in front of him, each dealing ${arrowDamage}. Flin cannot attack while leaping.`,
-        br: `Flin <c:dash>salta</c:dash> para trás e dispara simultaneamente ${arrowCount} flechas em cone à sua frente, cada uma causando ${arrowDamage}. Flin não pode atacar enquanto salta.`,
-        ru: `Флин <c:dash>отпрыгивает</c:dash> назад и одновременно выпускает ${arrowCount} стрелы конусом перед собой, каждая наносит ${arrowDamage}. Во время прыжка Флин не может атаковать.`,
-        cz: `Flin <c:dash>uskočí</c:dash> vzad a současně vystřelí ${arrowCount} šípy v kuželu před sebe, každý způsobí ${arrowDamage}. Během skoku Flin nemůže útočit.`,
-        zh: `弗林向後<c:dash>躍退</c:dash>，同時朝身前扇形射出 ${arrowCount} 支箭，每支造成 ${arrowDamage}。躍退期間弗林無法攻擊。`,
-        fr: `Flin <c:dash>bondit</c:dash> en arrière et tire simultanément ${arrowCount} flèches en cône devant lui, chacune infligeant ${arrowDamage}. Flin ne peut pas attaquer pendant le bond.`,
-        vi: `Flin <c:dash>nhảy lùi</c:dash> và đồng thời bắn ${arrowCount} mũi tên theo hình nón phía trước, mỗi mũi gây ${arrowDamage}. Flin không thể tấn công trong lúc nhảy.`,
-        id: `Flin <c:dash>melompat</c:dash> mundur dan bersamaan menembakkan ${arrowCount} anak panah dalam bentuk kerucut di depannya, masing-masing memberikan ${arrowDamage}. Flin tidak dapat menyerang saat melompat.`,
-        kr: `플린이 뒤로 <c:dash>도약</c:dash>하면서 동시에 전방으로 화살 ${arrowCount}발을 부채꼴로 발사하여 각각 ${arrowDamage}의 피해를 입힙니다. 도약하는 동안에는 공격할 수 없습니다.`,
+        en: `Flin <c:dash>leaps</c:dash> backward and, as he jumps, fires ${arrowCount} arrows in a cone in front of him, each dealing ${arrowDamage} and <c:slow>slowing</c:slow> enemies hit by ${slowPerArrow} for ${slowDuration}, stacking up to ${slowMax}. Flin cannot attack while leaping.`,
+        br: `Flin <c:dash>salta</c:dash> para trás e, durante o salto, dispara ${arrowCount} flechas em cone à sua frente, cada uma causando ${arrowDamage} e <c:slow>reduzindo a velocidade</c:slow> dos inimigos atingidos em ${slowPerArrow} por ${slowDuration}, acumulando até ${slowMax}. Flin não pode atacar enquanto salta.`,
+        ru: `Флин <c:dash>отпрыгивает</c:dash> назад и во время прыжка выпускает ${arrowCount} стрелы конусом перед собой, каждая наносит ${arrowDamage} и <c:slow>замедляет</c:slow> поражённых врагов на ${slowPerArrow} на ${slowDuration}, суммируясь до ${slowMax}. Во время прыжка Флин не может атаковать.`,
+        cz: `Flin <c:dash>uskočí</c:dash> vzad a během skoku vystřelí ${arrowCount} šípy v kuželu před sebe, každý způsobí ${arrowDamage} a <c:slow>zpomalí</c:slow> zasažené nepřátele o ${slowPerArrow} na ${slowDuration}, sčítá se až do ${slowMax}. Během skoku Flin nemůže útočit.`,
+        zh: `弗林向後<c:dash>躍退</c:dash>，並在跳躍時朝身前扇形射出 ${arrowCount} 支箭，每支造成 ${arrowDamage}，並使命中的敵人<c:slow>減速</c:slow> ${slowPerArrow}，持續 ${slowDuration}，最多疊加至 ${slowMax}。躍退期間弗林無法攻擊。`,
+        fr: `Flin <c:dash>bondit</c:dash> en arrière et, pendant son saut, tire ${arrowCount} flèches en cône devant lui, chacune infligeant ${arrowDamage} et <c:slow>ralentissant</c:slow> les ennemis touchés de ${slowPerArrow} pendant ${slowDuration}, cumulable jusqu'à ${slowMax}. Flin ne peut pas attaquer pendant le bond.`,
+        vi: `Flin <c:dash>nhảy lùi</c:dash> và trong lúc nhảy bắn ${arrowCount} mũi tên theo hình nón phía trước, mỗi mũi gây ${arrowDamage} và <c:slow>làm chậm</c:slow> kẻ địch trúng phải ${slowPerArrow} trong ${slowDuration}, cộng dồn tối đa ${slowMax}. Flin không thể tấn công trong lúc nhảy.`,
+        id: `Flin <c:dash>melompat</c:dash> mundur dan saat melompat menembakkan ${arrowCount} anak panah dalam bentuk kerucut di depannya, masing-masing memberikan ${arrowDamage} dan <c:slow>memperlambat</c:slow> musuh yang terkena sebesar ${slowPerArrow} selama ${slowDuration}, menumpuk hingga ${slowMax}. Flin tidak dapat menyerang saat melompat.`,
+        kr: `플린이 뒤로 <c:dash>도약</c:dash>하며 도약 중에 전방으로 화살 ${arrowCount}발을 부채꼴로 발사하여 각각 ${arrowDamage}의 피해를 입히고 명중한 적을 ${slowDuration} 동안 ${slowPerArrow} <c:slow>둔화</c:slow>시킵니다. 최대 ${slowMax}까지 중첩됩니다. 도약하는 동안에는 공격할 수 없습니다.`,
       }
     }
 
@@ -1974,9 +1977,9 @@ export const getSpellDescription = (
   else return result['en']
 }
 
-export const getSpellName = (id: SpellList): string => {
+export const getSpellName = (id: SpellList, language = LANG.value): string => {
   const result = _getSpellNameLang(id)
 
-  if (result[LANG.value]) return result[LANG.value]
+  if (result[language]) return result[language]
   else return result['en']
 }

@@ -828,7 +828,9 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
       const secondBulletBonusDamage = fixed(ArelAbilityData.TALENT_T1_LEFT_ENHANCED_ATTACK_DAMAGE_MOD * 100)
       const secondBulletDamage = fixed(ArelAbilityData.PASSIVE_ENHANCED_ATTACK_DAMAGE_MOD * 100)
       const secondBulletUpgradedDamage = fixed(
-        (ArelAbilityData.PASSIVE_ENHANCED_ATTACK_DAMAGE_MOD + ArelAbilityData.TALENT_T1_LEFT_ENHANCED_ATTACK_DAMAGE_MOD) * 100
+        (ArelAbilityData.PASSIVE_ENHANCED_ATTACK_DAMAGE_MOD +
+          ArelAbilityData.TALENT_T1_LEFT_ENHANCED_ATTACK_DAMAGE_MOD) *
+          100
       )
       const tumbleCharges = ArelAbilityData.TALENT_T2_LEFT_TUMBLE_MAX_CHARGES
       const freezingTrapDuration = toSec(ArelAbilityData.TALENT_T2_RIGHT_FREEZING_TRAP_DURATION)
@@ -941,7 +943,7 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
     }
 
     case Shared.HEROES.HAZEL: {
-      const stoneSkinMovementSpeed = fixed(HazelAbilityData.TALENT_T1_RIGHT_STONE_SKIN_MOVEMENT_SPEED * 100, 1)
+      const stoneSkinTenacity = fixed(HazelAbilityData.PASSIVE_STONE_SKIN_TENACITY * 100, 1)
       return {
         tier1_left: {
           title: {
@@ -969,26 +971,26 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
         },
         tier1_right: {
           title: {
-            en: `Stone Skin Movement Speed +${stoneSkinMovementSpeed}%`,
-            ru: `+${stoneSkinMovementSpeed}% к скорости передвижения от Каменной кожи`,
-            cz: `Kamenná kůže rychlost pohybu +${stoneSkinMovementSpeed}%`,
-            br: `Velocidade de Movimento da Pele de Pedra +${stoneSkinMovementSpeed}%`,
-            fr: `Vitesse de déplacement de Peau de pierre +${stoneSkinMovementSpeed}%`,
-            zh: `石膚移動速度 +${stoneSkinMovementSpeed}%`,
-            vi: `Tốc chạy Da Đá +${stoneSkinMovementSpeed}%`,
-            id: `Kecepatan Gerak Kulit Batu +${stoneSkinMovementSpeed}%`,
-            kr: `돌 피부 이동 속도 +${stoneSkinMovementSpeed}%`,
+            en: `Shared Stone Skin`,
+            ru: `Общая Каменная кожа`,
+            cz: `Sdílená Kamenná kůže`,
+            br: `Pele de Pedra Compartilhada`,
+            fr: `Peau de pierre partagée`,
+            zh: `共享石膚`,
+            vi: `Da Đá Chia Sẻ`,
+            id: `Kulit Batu Bersama`,
+            kr: `공유된 돌 피부`,
           },
           description: {
-            en: `Stone Skin also grants <c:bonus>${stoneSkinMovementSpeed}% Movement Speed</c:bonus>.`,
-            ru: `Каменная кожа также даёт <c:bonus>${stoneSkinMovementSpeed}% скорости передвижения</c:bonus>.`,
-            cz: `Kamenná kůže navíc poskytuje <c:bonus>${stoneSkinMovementSpeed}% rychlosti pohybu</c:bonus>.`,
-            br: `Pele de Pedra também concede <c:bonus>${stoneSkinMovementSpeed}% de Velocidade de Movimento</c:bonus>.`,
-            fr: `La Peau de pierre accorde aussi <c:bonus>${stoneSkinMovementSpeed}% de vitesse de déplacement</c:bonus>.`,
-            zh: `石膚額外提供 <c:bonus>${stoneSkinMovementSpeed}% 移動速度</c:bonus>。`,
-            vi: `Da Đá cấp thêm <c:bonus>${stoneSkinMovementSpeed}% tốc chạy</c:bonus>.`,
-            id: `Kulit Batu juga memberikan <c:bonus>${stoneSkinMovementSpeed}% Kecepatan Gerak</c:bonus>.`,
-            kr: `돌 피부는 <c:bonus>${stoneSkinMovementSpeed}%의 이동 속도</c:bonus>도 부여합니다.`,
+            en: `Stone Skin also grants <c:bonus>${stoneSkinTenacity}% Tenacity</c:bonus> to nearby allied heroes. The crowd-control bonus still applies only to Hazel.`,
+            ru: `Каменная кожа также даёт <c:bonus>${stoneSkinTenacity}% Упорства</c:bonus> ближайшим союзным героям. Бонус от контроля по-прежнему действует только на Хейзел.`,
+            cz: `Kamenná kůže navíc poskytuje <c:bonus>${stoneSkinTenacity}% houževnatosti</c:bonus> nedalekým spojeneckým hrdinům. Bonus z kontroly platí stále jen pro Hazel.`,
+            br: `Pele de Pedra também concede <c:bonus>${stoneSkinTenacity}% de Tenacidade</c:bonus> aos heróis aliados próximos. O bônus de controle continua valendo apenas para Hazel.`,
+            fr: `La Peau de pierre accorde aussi <c:bonus>${stoneSkinTenacity}% de ténacité</c:bonus> aux héros alliés proches. Le bonus lié au contrôle ne s'applique toujours qu'à Hazel.`,
+            zh: `石膚額外為附近盟友英雄提供 <c:bonus>${stoneSkinTenacity}% 韌性</c:bonus>。控制加成仍僅對哈傑爾生效。`,
+            vi: `Da Đá cấp thêm <c:bonus>${stoneSkinTenacity}% kháng khống chế</c:bonus> cho tướng đồng minh gần đó. Phần thưởng khi bị khống chế vẫn chỉ áp dụng cho Hazel.`,
+            id: `Kulit Batu juga memberikan <c:bonus>${stoneSkinTenacity}% Ketekunan</c:bonus> kepada hero sekutu terdekat. Bonus crowd control tetap hanya berlaku untuk Hazel.`,
+            kr: `돌 피부가 주변 아군 영웅에게도 <c:bonus>${stoneSkinTenacity}%의 강인함</c:bonus>을 부여합니다. 군중 제어 보너스는 여전히 헤이즐에게만 적용됩니다.`,
           },
         },
         tier2_left: {
@@ -1118,7 +1120,8 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
       const gunsBlazingBaseReduction = toSecRaw(FoxyAbilityData.PASSIVE_GUNS_BLAZING_COOLDOWN_REDUCTION)
       const gunsBlazingTalentReduction = toSecRaw(FoxyAbilityData.TALENT_T2_LEFT_GUNS_BLAZING_COOLDOWN_REDUCTION)
       const gunsBlazingTotalReduction = toSecRaw(
-        FoxyAbilityData.PASSIVE_GUNS_BLAZING_COOLDOWN_REDUCTION + FoxyAbilityData.TALENT_T2_LEFT_GUNS_BLAZING_COOLDOWN_REDUCTION
+        FoxyAbilityData.PASSIVE_GUNS_BLAZING_COOLDOWN_REDUCTION +
+          FoxyAbilityData.TALENT_T2_LEFT_GUNS_BLAZING_COOLDOWN_REDUCTION
       )
       return {
         tier1_left: {
@@ -1702,14 +1705,11 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
     case Shared.HEROES.PATROKLOS: {
       const crushingAdvanceStun = toSec(PatroklosAbilityData.TALENT_T1_LEFT_CRUSHING_ADVANCE_STUN_DURATION)
 
-      const vanguardShieldBonus = fixed(PatroklosAbilityData.TALENT_T1_RIGHT_VANGUARD_SHIELD_BONUS * 100, 0)
-      const vanguardAllySpeed = fixed(PatroklosAbilityData.TALENT_T1_RIGHT_VANGUARD_ALLY_SPEED_MOD * 100, 0)
-      const vanguardAllyAttackSpeed = fixed(
-        PatroklosAbilityData.TALENT_T1_RIGHT_VANGUARD_ALLY_ATTACK_SPEED_MOD * 100,
-        0
-      )
-      const vanguardAllyDuration = toSec(PatroklosAbilityData.TALENT_T1_EFFECT_DURATION)
-      const vanguardCharges = PatroklosAbilityData.TALENT_T2_LEFT_VANGUARD_MAX_CHARGES
+      const vanguardShieldBonus = fixed(PatroklosAbilityData.TALENT_T2_LEFT_VANGUARD_SHIELD_BONUS * 100, 0)
+      const vanguardAllySpeed = fixed(PatroklosAbilityData.TALENT_T2_LEFT_VANGUARD_ALLY_SPEED_MOD * 100, 0)
+      const vanguardAllyAttackSpeed = fixed(PatroklosAbilityData.TALENT_T2_LEFT_VANGUARD_ALLY_ATTACK_SPEED_MOD * 100, 0)
+      const vanguardAllyDuration = toSec(PatroklosAbilityData.TALENT_T2_LEFT_EFFECT_DURATION)
+      const vanguardCooldownReduction = toSec(PatroklosAbilityData.TALENT_T1_RIGHT_VANGUARD_COOLDOWN_REDUCTION)
 
       const lastJudgementMaxStacks = PatroklosAbilityData.PASSIVE_HEAVENS_FALL_MAX_STACKS
       const lastJudgementMaxHealthDamage = fixed(
@@ -1752,6 +1752,31 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
 
         tier1_right: {
           title: {
+            en: 'Reckoning Charge',
+            ru: 'Натиск возмездия',
+            cz: 'Výpad zúčtování',
+            br: 'Investida do Acerto',
+            zh: '清算衝鋒',
+            fr: 'Charge du Jugement',
+            vi: 'Xung Phong Thiên Phán',
+            id: 'Reckoning Charge',
+            kr: `심판의 돌격`,
+          },
+          description: {
+            en: `Vanguard's cooldown is reduced by ${vanguardCooldownReduction} and every enemy hero it hits is struck by one Divine Reckoning sword.`,
+            ru: `Перезарядка Vanguard сокращена на ${vanguardCooldownReduction}, а каждого задетого вражеского героя поражает один меч Divine Reckoning.`,
+            cz: `Přebíjení Vanguard je kratší o ${vanguardCooldownReduction} a každého zasaženého nepřátelského hrdinu zasáhne jeden meč Divine Reckoning.`,
+            br: `O tempo de recarga de Vanguard é reduzido em ${vanguardCooldownReduction} e cada herói inimigo atingido é golpeado por uma espada de Divine Reckoning.`,
+            zh: `先鋒的冷卻時間縮短 ${vanguardCooldownReduction}，且每個被擊中的敵方英雄會被一把神聖清算之劍擊中。`,
+            fr: `Le temps de recharge d'Avant-garde est réduit de ${vanguardCooldownReduction} et chaque héros ennemi touché est frappé par une épée de Jugement Divin.`,
+            vi: `Thời gian hồi của Tiên Phong giảm ${vanguardCooldownReduction} và mỗi tướng địch trúng đòn bị một thanh kiếm Thiên Phán giáng xuống.`,
+            id: `Cooldown Vanguard berkurang ${vanguardCooldownReduction} dan setiap hero musuh yang terkena dihantam satu pedang Divine Reckoning.`,
+            kr: `선봉의 재사용 대기시간이 ${vanguardCooldownReduction} 감소하고, 명중한 적 영웅마다 신성한 심판의 검 한 자루가 내리꽂힙니다.`,
+          },
+        },
+
+        tier2_left: {
+          title: {
             en: 'Divine Vanguard',
             ru: 'Божественный авангард',
             cz: 'Božský předvoj',
@@ -1772,31 +1797,6 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
             vi: `Khiên của Tiên Phong <c:heal>mạnh hơn ${vanguardShieldBonus}%</c:heal>, và ban cho đồng minh bị xuyên qua (cả bản thân Patroklos) <c:bonus>${vanguardAllySpeed}% tốc chạy</c:bonus> và <c:bonus>${vanguardAllyAttackSpeed}% tốc độ đánh</c:bonus> trong ${vanguardAllyDuration}.`,
             id: `Perisai Vanguard menjadi <c:heal>${vanguardShieldBonus}% lebih kuat</c:heal>, serta memberikan sekutu yang dilewati (termasuk Patroklos sendiri) <c:bonus>${vanguardAllySpeed}% Kecepatan Gerak</c:bonus> dan <c:bonus>${vanguardAllyAttackSpeed}% Kecepatan Serang</c:bonus> selama ${vanguardAllyDuration}.`,
             kr: `선봉의 <c:heal>보호막이 ${vanguardShieldBonus}% 더 강해지며</c:heal>, 통과한 아군(파트로클로스 자신 포함)에게 ${vanguardAllyDuration} 동안 <c:bonus>이동 속도 ${vanguardAllySpeed}%</c:bonus>와 <c:bonus>공격 속도 ${vanguardAllyAttackSpeed}%</c:bonus>를 부여합니다.`,
-          },
-        },
-
-        tier2_left: {
-          title: {
-            en: 'Reinforcement',
-            ru: 'Подкрепление',
-            cz: 'Posílení',
-            br: 'Reforço',
-            zh: '增援',
-            fr: 'Renforcement',
-            vi: 'Tiếp Viện',
-            id: 'Reinforcement',
-            kr: `증원`,
-          },
-          description: {
-            en: `Vanguard stores ${vanguardCharges} charges that recharge one at a time.`,
-            ru: `Vanguard имеет ${vanguardCharges} заряда, которые восстанавливаются по одному.`,
-            cz: `Vanguard má ${vanguardCharges} nabití, která se obnovují postupně po jednom.`,
-            br: `Vanguard possui ${vanguardCharges} cargas que recarregam uma de cada vez.`,
-            zh: `先鋒擁有 ${vanguardCharges} 層充能，依序逐一恢復。`,
-            fr: `Avant-garde possède ${vanguardCharges} charges qui se rechargent une à la fois.`,
-            vi: `Tiên Phong có ${vanguardCharges} lượt tích trữ, hồi lại từng lượt một.`,
-            id: `Vanguard memiliki ${vanguardCharges} charge yang terisi ulang satu per satu.`,
-            kr: `선봉은 ${vanguardCharges}개의 충전을 보유하며 한 번에 하나씩 재충전됩니다.`,
           },
         },
 

@@ -396,9 +396,6 @@ const _getPassiveDescriptionLang = (hero: Shared.HEROES, unitStats: PassiveDescr
       const tenacity = getBuffValue(`${fixed(HazelAbilityData.PASSIVE_STONE_SKIN_TENACITY * 100, 1)}%`, 'Tenacity Buff')
       const bonusTenacity = getBuffValue(`${fixed(HazelAbilityData.PASSIVE_STONE_SKIN_CC_BONUS_TENACITY * 100, 1)}%`, 'Tenacity Buff')
       const bonusDuration = getDuration(HazelAbilityData.PASSIVE_STONE_SKIN_CC_BONUS_DURATION)
-      const movementSpeed = getBuffValue(
-        `${fixed(HazelAbilityData.TALENT_T1_RIGHT_STONE_SKIN_MOVEMENT_SPEED * 100, 1)}%`
-      , 'Movement Speed Buff')
 
       return appendSentence(
         {
@@ -413,15 +410,15 @@ const _getPassiveDescriptionLang = (hero: Shared.HEROES, unitStats: PassiveDescr
           kr: `헤이즐은 ${tenacity}의 강인함을 보유합니다. 군중 제어(기절, 빙결, 속박, 매혹, 공포, 공중으로 띄우기 또는 침묵)에 걸릴 때마다 ${bonusDuration} 동안 추가로 ${bonusTenacity}의 강인함을 얻습니다.`,
         },
         {
-          en: ` Stone Skin also grants ${movementSpeed} <c:movespeed>Movement Speed</c:movespeed>.`,
-          ru: ` Каменная кожа также даёт ${movementSpeed} <c:movespeed>скорости передвижения</c:movespeed>.`,
-          cz: ` Kamenná kůže navíc poskytuje ${movementSpeed} <c:movespeed>rychlosti pohybu</c:movespeed>.`,
-          zh: `石膚額外提供 ${movementSpeed} <c:movespeed>移動速度</c:movespeed>。`,
-          fr: ` La Peau de pierre accorde aussi ${movementSpeed} de <c:movespeed>vitesse de déplacement</c:movespeed>.`,
-          br: ` Pele de Pedra também concede ${movementSpeed} de <c:movespeed>Velocidade de Movimento</c:movespeed>.`,
-          vi: ` Da Đá còn cấp thêm ${movementSpeed} <c:movespeed>tốc chạy</c:movespeed>.`,
-          id: ` Kulit Batu juga memberikan ${movementSpeed} <c:movespeed>Kecepatan Gerak</c:movespeed>.`,
-          kr: ` 돌 피부는 ${movementSpeed}의 <c:movespeed>이동 속도</c:movespeed>도 부여합니다.`,
+          en: ` Nearby allied heroes also gain the ${tenacity} Tenacity.`,
+          ru: ` Ближайшие союзные герои также получают ${tenacity} Упорства.`,
+          cz: ` Nedalecí spojenečtí hrdinové také získají ${tenacity} houževnatosti.`,
+          zh: `附近盟友英雄同樣獲得 ${tenacity} 韌性。`,
+          fr: ` Les héros alliés proches gagnent aussi ${tenacity} de ténacité.`,
+          br: ` Heróis aliados próximos também ganham ${tenacity} de Tenacidade.`,
+          vi: ` Tướng đồng minh gần đó cũng nhận ${tenacity} kháng khống chế.`,
+          id: ` Hero sekutu terdekat juga mendapatkan ${tenacity} Ketekunan.`,
+          kr: ` 주변 아군 영웅도 ${tenacity}의 강인함을 얻습니다.`,
         },
         hasTalent(Shared.TALENT.RIGHT_UPGRADE, 0)
       )
