@@ -316,19 +316,25 @@ const _getPassiveDescriptionLang = (hero: Shared.HEROES, unitStats: PassiveDescr
 
     case Shared.HEROES.ICEAT: {
       const movementSpeedSlow = fixed(ICeatAbilityData.PASSIVE_ATTACK_SLOW_MOVESPEED * 100, 1)
-      const attackSpeedSlow = fixed(ICeatAbilityData.PASSIVE_ATTACK_SLOW_ATTACKSPEED * 100, 1)
+      const attackSpeedSlow = fixed(
+        (ICeatAbilityData.PASSIVE_ATTACK_SLOW_ATTACKSPEED +
+          ICeatAbilityData.PASSIVE_ATTACK_SLOW_ATTACKSPEED_PER_LEVEL * (level - 1)) *
+          100,
+        1
+      )
+      const attackSpeedSlowPerLevel = fixed(ICeatAbilityData.PASSIVE_ATTACK_SLOW_ATTACKSPEED_PER_LEVEL * 100, 1)
       const slowDuration = getMovementSpeedDuration(ICeatAbilityData.PASSIVE_ATTACK_SLOW_DURATION)
 
       return {
-        en: `I'Ceat's basic attacks <c:slow>reduce enemy Movement Speed by ${movementSpeedSlow}% and Attack Speed by ${attackSpeedSlow}%</c:slow> for ${slowDuration}.`,
-        ru: `Базовые атаки Ай'сита <c:slow>снижают скорость передвижения врагов на ${movementSpeedSlow}% и скорость атаки на ${attackSpeedSlow}%</c:slow> на ${slowDuration}.`,
-        cz: `Základní útoky I'Ceata <c:slow>sníží rychlost pohybu nepřátel o ${movementSpeedSlow}% a rychlost útoku o ${attackSpeedSlow}%</c:slow> na ${slowDuration}.`,
-        zh: `艾希特的基本攻擊<c:slow>降低敵人移動速度 ${movementSpeedSlow}% 與攻擊速度 ${attackSpeedSlow}%</c:slow>，持續 ${slowDuration}。`,
-        fr: `Les attaques de base d'I'Ceat <c:slow>réduisent la vitesse de déplacement des ennemis de ${movementSpeedSlow}% et leur vitesse d'attaque de ${attackSpeedSlow}%</c:slow> pendant ${slowDuration}.`,
-        br: `Os ataques básicos de I'Ceat <c:slow>reduzem a Velocidade de Movimento do inimigo em ${movementSpeedSlow}% e a Velocidade de Ataque em ${attackSpeedSlow}%</c:slow> por ${slowDuration}.`,
-        vi: `Đòn đánh thường của I'Ceat <c:slow>giảm ${movementSpeedSlow}% tốc chạy và ${attackSpeedSlow}% tốc đánh của kẻ địch</c:slow> trong ${slowDuration}.`,
-        id: `Serangan dasar I'Ceat <c:slow>mengurangi Kecepatan Gerakan musuh sebesar ${movementSpeedSlow}% dan Kecepatan Serangan sebesar ${attackSpeedSlow}%</c:slow> selama ${slowDuration}.`,
-        kr: `아이싯의 기본 공격은 ${slowDuration} 동안 <c:slow>적의 이동 속도를 ${movementSpeedSlow}%, 공격 속도를 ${attackSpeedSlow}%</c:slow>만큼 감소시킵니다.`,
+        en: `I'Ceat's basic attacks <c:slow>reduce enemy Movement Speed by ${movementSpeedSlow}% and Attack Speed by ${attackSpeedSlow}%</c:slow> for ${slowDuration}. Attack Speed reduction increases by ${attackSpeedSlowPerLevel} percentage points per level.`,
+        ru: `Базовые атаки Ай'сита <c:slow>снижают скорость передвижения врагов на ${movementSpeedSlow}% и скорость атаки на ${attackSpeedSlow}%</c:slow> на ${slowDuration}. Снижение скорости атаки увеличивается на ${attackSpeedSlowPerLevel} процентного пункта за уровень.`,
+        cz: `Základní útoky I'Ceata <c:slow>sníží rychlost pohybu nepřátel o ${movementSpeedSlow}% a rychlost útoku o ${attackSpeedSlow}%</c:slow> na ${slowDuration}. Snížení rychlosti útoku roste o ${attackSpeedSlowPerLevel} procentního bodu za úroveň.`,
+        zh: `艾希特的基本攻擊<c:slow>降低敵人移動速度 ${movementSpeedSlow}% 與攻擊速度 ${attackSpeedSlow}%</c:slow>，持續 ${slowDuration}。 每升一級，攻擊速度降低幅度增加 ${attackSpeedSlowPerLevel} 個百分點。`,
+        fr: `Les attaques de base d'I'Ceat <c:slow>réduisent la vitesse de déplacement des ennemis de ${movementSpeedSlow}% et leur vitesse d'attaque de ${attackSpeedSlow}%</c:slow> pendant ${slowDuration}. La réduction de vitesse d’attaque augmente de ${attackSpeedSlowPerLevel} point de pourcentage par niveau.`,
+        br: `Os ataques básicos de I'Ceat <c:slow>reduzem a Velocidade de Movimento do inimigo em ${movementSpeedSlow}% e a Velocidade de Ataque em ${attackSpeedSlow}%</c:slow> por ${slowDuration}. A redução de Velocidade de Ataque aumenta em ${attackSpeedSlowPerLevel} ponto percentual por nível.`,
+        vi: `Đòn đánh thường của I'Ceat <c:slow>giảm ${movementSpeedSlow}% tốc chạy và ${attackSpeedSlow}% tốc đánh của kẻ địch</c:slow> trong ${slowDuration}. Mức giảm tốc đánh tăng thêm ${attackSpeedSlowPerLevel} điểm phần trăm mỗi cấp.`,
+        id: `Serangan dasar I'Ceat <c:slow>mengurangi Kecepatan Gerakan musuh sebesar ${movementSpeedSlow}% dan Kecepatan Serangan sebesar ${attackSpeedSlow}%</c:slow> selama ${slowDuration}. Pengurangan Kecepatan Serangan meningkat sebesar ${attackSpeedSlowPerLevel} poin persentase per level.`,
+        kr: `아이싯의 기본 공격은 ${slowDuration} 동안 <c:slow>적의 이동 속도를 ${movementSpeedSlow}%, 공격 속도를 ${attackSpeedSlow}%</c:slow>만큼 감소시킵니다. 공격 속도 감소량은 레벨당 ${attackSpeedSlowPerLevel}%p 증가합니다.`,
       }
     }
 

@@ -6,6 +6,17 @@ import { home_page } from './home_page'
 
 const locale_data: { [key in LOCALE]: { [key in string]: string } } = {
   ...home_page,
+  [LOCALE.COMBAT_LOG_ASSIST]: {
+    en: 'Assist',
+    cz: 'Asistence',
+    ru: 'Помощь',
+    fr: 'Assistance',
+    zh: '助攻',
+    br: 'Assistência',
+    vi: 'Hỗ trợ',
+    id: 'Assist',
+    kr: '어시스트',
+  },
   [LOCALE.DEATH_TIP_CROWD_CONTROL]: {
     en: 'Crowd Control\nStuns and other control effects can be shortened with Tenacity.',
     cz: 'Omezující efekty\nOmráčení a další omezující efekty lze zkrátit pomocí houževnatosti.',

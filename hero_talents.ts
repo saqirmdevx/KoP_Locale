@@ -367,7 +367,6 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
     }
 
     case Shared.HEROES.VEIL: {
-      const astralStepCooldown = toSec(VeilAbilityData.TALENT_T2_RIGHT_FUSED_ASTRAL_STEP_COOLDOWN)
       const astralstepSlow = toSecRaw(VeilAbilityData.TALENT_T1_LEFT_ASTRAL_STEP_SLOW_DURATION)
       const astralBladesCooldown = '-' + toSecRaw(VeilAbilityData.TALENT_T1_RIGHT_ASTRAL_BLADES_COOLDOWN)
       return {
@@ -426,31 +425,15 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
             kr: `융합된 성계의 발걸음`,
           },
           description: {
-            en:
-              `Reduces the recharge time of Astral Step by ${astralStepCooldown} \n` +
-              'Enhanced Astral Step no longer consumes her enhanced state.',
-            ru:
-              `Перезарядка Астрального шага снижается на ${astralStepCooldown} \n` +
-              'Усиленный Астральный шаг больше не снимает усиленное состояние.',
-            cz:
-              `Sníží obnovení Astrálního kroku o ${astralStepCooldown} \n` +
-              'Posílený Astrální krok již nespotřebuje posílený stav.',
-            zh: `減少星光飛躍冷卻時間 ${astralStepCooldown} \n` + '強化後的星光飛躍不再移除強化狀態。',
-            fr:
-              `Réduit le temps de recharge du Pas astral de ${astralStepCooldown} \n` +
-              "Le Pas astral amélioré ne consomme plus l'état amélioré.",
-            br:
-              `Reduz o tempo de recarga do Passo Astral em ${astralStepCooldown} \n` +
-              'O Passo Astral aprimorado não consome mais o estado aprimorado.',
-            vi:
-              `Giảm thời gian hồi chiêu của Tinh Bộ đi ${astralStepCooldown} \n` +
-              'Tinh Bộ ở trạng thái cường hóa không còn loại bỏ trạng thái cường hóa.',
-            id:
-              `Mengurangi cooldown Langkah Astral sebesar ${astralStepCooldown} \n` +
-              'Langkah Astral yang Ditingkatkan tidak lagi menghapus status enhanced.',
-            kr:
-              `성계의 발걸음의 재사용 대기시간을 ${astralStepCooldown} 감소시킵니다. \n` +
-              '강화된 성계의 발걸음은 더 이상 강화 상태를 소모하지 않습니다.',
+            en: 'Enhanced Astral Step no longer consumes her enhanced state.',
+            ru: 'Усиленный Астральный шаг больше не снимает усиленное состояние.',
+            cz: 'Posílený Astrální krok již nespotřebuje posílený stav.',
+            zh: '強化後的星光飛躍不再移除強化狀態。',
+            fr: "Le Pas astral amélioré ne consomme plus l'état amélioré.",
+            br: 'O Passo Astral aprimorado não consome mais o estado aprimorado.',
+            vi: 'Tinh Bộ ở trạng thái cường hóa không còn loại bỏ trạng thái cường hóa.',
+            id: 'Langkah Astral yang Ditingkatkan tidak lagi menghapus status enhanced.',
+            kr: '강화된 성계의 발걸음은 더 이상 강화 상태를 소모하지 않습니다.',
           },
         },
       }
