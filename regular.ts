@@ -3,9 +3,11 @@
 // @ts-nocheck
 import { LOCALE } from '../locales'
 import { home_page } from './home_page'
+import { collection } from './collection'
 
 const locale_data: { [key in LOCALE]: { [key in string]: string } } = {
   ...home_page,
+  ...collection,
   [LOCALE.COMBAT_LOG_ASSIST]: {
     en: 'Assist',
     cz: 'Asistence',
@@ -798,6 +800,7 @@ const locale_data: { [key in LOCALE]: { [key in string]: string } } = {
   },
   [LOCALE.LORE]: {
     en: 'Lore',
+    br: 'História',
     vi: 'Tiểu sử',
   },
   [LOCALE.PRACTICE_MATCH]: {
