@@ -307,6 +307,17 @@ const locale_data: { [key in LOCALE]: { [key in string]: string } } = {
     vi: 'Patroklos',
     kr: `파트로클로스`,
   },
+  [LOCALE.URIEL_NAME]: {
+    en: 'Uriel',
+    ru: 'Уриэль',
+    cz: 'Uriel',
+    zh: '烏列爾',
+    fr: 'Uriel',
+    br: 'Uriel',
+    id: 'Uriel',
+    vi: 'Uriel',
+    kr: `우리엘`,
+  },
   [LOCALE.DAMAGE_TYPE_PHYSICAL]: {
     en: 'Physical',
     ru: 'Физический',

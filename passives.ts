@@ -17,6 +17,7 @@ import {
   SeerAbilityData,
   SparrowAbilityData,
   ThomasAbilityData,
+  UrielAbilityData,
   VeilAbilityData,
 } from 'shared'
 import { LANG } from 'lang/lang'
@@ -32,6 +33,7 @@ import {
   getDamage,
   getDuration,
   getMovementSpeedDuration,
+  getMovementSpeedValue,
   getStunDuration,
 } from '../abilityLangData'
 
@@ -642,6 +644,25 @@ const _getPassiveDescriptionLang = (hero: Shared.HEROES, unitStats: PassiveDescr
         vi: `Đòn đánh trúng áp dụng 1 cộng dồn Thiên Phạt lên tướng địch, tối đa ${maxStacks} cộng dồn. Nếu không được làm mới trong ${refreshWindow}, toàn bộ cộng dồn sẽ bị xóa bỏ.`,
         id: `Serangan yang mengenai menerapkan 1 stack Heavens Fall pada hero musuh, hingga ${maxStacks} stack. Jika tidak diperbarui dalam ${refreshWindow}, semua stack akan hilang.`,
         kr: `명중 시 적 영웅에게 천벌 중첩을 적용하며, 최대 ${maxStacks}중첩까지 쌓입니다. ${refreshWindow} 이내에 갱신되지 않으면 모든 중첩이 사라집니다.`,
+      }
+    }
+
+    case Shared.HEROES.URIEL: {
+      const slowPerStack = getMovementSpeedValue(`${fixed(UrielAbilityData.PASSIVE_LANCE_SLOW_PER_STACK * 100, 0)}%`)
+      const slowMaxStacks = UrielAbilityData.PASSIVE_LANCE_SLOW_MAX_STACKS
+      const slowDuration = getMovementSpeedDuration(UrielAbilityData.PASSIVE_LANCE_SLOW_DURATION)
+      const beamInterval = getDuration(UrielAbilityData.FLYING_LANCE_DAMAGE_TICK_TIME)
+
+      return {
+        en: `Each <b>Aether Lance</b> hit <c:slow>reduces the enemy's Movement Speed and Attack Speed</c:slow> by ${slowPerStack} for ${slowDuration}, stacking up to ${slowMaxStacks} times. While Uriel is flying, the lance hits every ${beamInterval}.`,
+        ru: `Каждое попадание <b>Эфирного копья</b> <c:slow>снижает скорость передвижения и атаки врага</c:slow> на ${slowPerStack} на ${slowDuration}, эффект складывается до ${slowMaxStacks} раз. В полёте копьё поражает врагов каждые ${beamInterval}.`,
+        cz: `Každý zásah <b>Éterického kopí</b> <c:slow>sníží nepříteli rychlost pohybu a útoku</c:slow> o ${slowPerStack} na ${slowDuration}, až do ${slowMaxStacks} stacků. Během letu kopí zasahuje každých ${beamInterval}.`,
+        zh: `<b>以太長槍</b>每次命中使敵人的<c:slow>移動速度與攻擊速度降低</c:slow> ${slowPerStack}，持續 ${slowDuration}，最多疊加 ${slowMaxStacks} 層。飛行期間，長槍每 ${beamInterval} 命中一次。`,
+        fr: `Chaque coup de la <b>Lance d'éther</b> <c:slow>réduit la vitesse de déplacement et d'attaque de l'ennemi</c:slow> de ${slowPerStack} pendant ${slowDuration}, cumulable jusqu'à ${slowMaxStacks} fois. En vol, la lance touche toutes les ${beamInterval}.`,
+        br: `Cada acerto da <b>Lança de Éter</b> <c:slow>reduz a Velocidade de Movimento e de Ataque do inimigo</c:slow> em ${slowPerStack} por ${slowDuration}, acumulando até ${slowMaxStacks} vezes. Durante o voo, a lança acerta a cada ${beamInterval}.`,
+        vi: `Mỗi lần <b>Thương Aether</b> trúng <c:slow>giảm tốc độ di chuyển và tốc độ đánh của kẻ địch</c:slow> đi ${slowPerStack} trong ${slowDuration}, cộng dồn tối đa ${slowMaxStacks} lần. Khi bay, thương đánh trúng kẻ địch mỗi ${beamInterval}.`,
+        id: `Setiap kali <b>Aether Lance</b> mengenai musuh, <c:slow>Kecepatan Gerak dan Kecepatan Serangnya berkurang</c:slow> sebesar ${slowPerStack} selama ${slowDuration}, bertumpuk hingga ${slowMaxStacks} kali. Saat terbang, lance mengenai musuh setiap ${beamInterval}.`,
+        kr: `<b>에테르 창</b>이 적중할 때마다 ${slowDuration} 동안 <c:slow>적의 이동 속도와 공격 속도가</c:slow> ${slowPerStack} 감소하며, 최대 ${slowMaxStacks}회 중첩됩니다. 비행 중에는 창이 ${beamInterval}마다 적중합니다.`,
       }
     }
 

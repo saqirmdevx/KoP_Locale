@@ -20,6 +20,7 @@ import {
   KarickAbilityData,
   PuppeteerAbilityData,
   PatroklosAbilityData,
+  UrielAbilityData,
   //@ts-ignore
 } from 'shared'
 import { toSecRaw, toSec, fixed } from './misc'
@@ -1805,6 +1806,114 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
             vi: `Mục tiêu trúng đòn với tối đa ${lastJudgementMaxStacks} cộng dồn Thiên Phạt chịu thêm <c:pure>${lastJudgementMaxHealthDamage}% máu tối đa dưới dạng sát thương chuẩn</c:pure> từ mỗi thanh kiếm của Thiên Phán (tổng ${lastJudgementTotalMaxHealthDamage}%). Thiên Phán còn <c:heal>hồi máu bằng ${lastJudgementHeal}% sát thương gây ra</c:heal> thay vì ${divineReckoningHeal}%.`,
             id: `Target yang terkena dengan stack maksimal ${lastJudgementMaxStacks} Heavens Fall menerima <c:pure>${lastJudgementMaxHealthDamage}% dari HP maksimalnya sebagai bonus pure damage</c:pure> dari setiap pedang Divine Reckoning (total ${lastJudgementTotalMaxHealthDamage}%). Divine Reckoning juga <c:heal>menyembuhkan ${lastJudgementHeal}% dari kerusakan yang diberikan</c:heal> alih-alih ${divineReckoningHeal}%.`,
             kr: `최대 ${lastJudgementMaxStacks}중첩의 천벌로 명중한 대상은 신성한 심판의 검마다 최대 체력의 <c:pure>${lastJudgementMaxHealthDamage}%만큼 추가 고정 피해</c:pure>를 받습니다(총 ${lastJudgementTotalMaxHealthDamage}%). 또한 신성한 심판은 입힌 피해의 <c:heal>${divineReckoningHeal}%가 아닌 ${lastJudgementHeal}%만큼 치유</c:heal>합니다.`,
+          },
+        },
+      }
+    }
+
+    case Shared.HEROES.URIEL: {
+      const flyingLanceDamageBonus = fixed(UrielAbilityData.TALENT_T1_LEFT_FLYING_LANCE_DAMAGE_BONUS * 100, 0)
+      const lanceTargets = UrielAbilityData.TALENT_T1_RIGHT_AETHER_LANCE_TARGETS
+      const flyDuration = toSec(UrielAbilityData.TALENT_T2_RIGHT_FLY_DURATION)
+
+      return {
+        tier1_left: {
+          title: {
+            en: 'Searing Flight',
+            ru: 'Палящий полёт',
+            cz: 'Spalující let',
+            br: 'Voo Abrasador',
+            zh: '灼熱飛翔',
+            fr: 'Vol Ardent',
+            vi: 'Phi Hành Thiêu Đốt',
+            id: 'Searing Flight',
+            kr: `작열하는 비행`,
+          },
+          description: {
+            en: `Aether Lance deals <c:magical>${flyingLanceDamageBonus}% more damage</c:magical> while flying.`,
+            ru: `В полёте Эфирное копьё наносит на <c:magical>${flyingLanceDamageBonus}% больше урона</c:magical>.`,
+            cz: `Éterické kopí způsobuje během letu o <c:magical>${flyingLanceDamageBonus}% větší poškození</c:magical>.`,
+            br: `A Lança de Éter causa <c:magical>${flyingLanceDamageBonus}% mais dano</c:magical> durante o voo.`,
+            zh: `飛行期間，以太長槍造成的<c:magical>傷害提高 ${flyingLanceDamageBonus}%</c:magical>。`,
+            fr: `En vol, la Lance d'éther inflige <c:magical>${flyingLanceDamageBonus}% de dégâts supplémentaires</c:magical>.`,
+            vi: `Khi bay, Thương Aether gây thêm <c:magical>${flyingLanceDamageBonus}% sát thương</c:magical>.`,
+            id: `Saat terbang, Aether Lance memberikan <c:magical>${flyingLanceDamageBonus}% kerusakan lebih besar</c:magical>.`,
+            kr: `비행 중 에테르 창의 <c:magical>피해가 ${flyingLanceDamageBonus}% 증가</c:magical>합니다.`,
+          },
+        },
+
+        tier1_right: {
+          title: {
+            en: 'Forked Lance',
+            ru: 'Раздвоенное копьё',
+            cz: 'Rozdvojené kopí',
+            br: 'Lança Bifurcada',
+            zh: '分岔長槍',
+            fr: 'Lance Fourchue',
+            vi: 'Thương Phân Nhánh',
+            id: 'Forked Lance',
+            kr: `갈라지는 창`,
+          },
+          description: {
+            en: `During Static Field, Aether Lance hits <c:bonus>${lanceTargets} targets</c:bonus>.`,
+            ru: `Во время действия Статического поля Эфирное копьё поражает <c:bonus>${lanceTargets} цели</c:bonus>.`,
+            cz: `Během Statického pole zasáhne Éterické kopí <c:bonus>${lanceTargets} cíle</c:bonus>.`,
+            br: `Durante o Campo Estático, a Lança de Éter atinge <c:bonus>${lanceTargets} alvos</c:bonus>.`,
+            zh: `靜電力場存在期間，以太長槍可擊中 <c:bonus>${lanceTargets} 個目標</c:bonus>。`,
+            fr: `Pendant le Champ statique, la Lance d'éther touche <c:bonus>${lanceTargets} cibles</c:bonus>.`,
+            vi: `Trong lúc có Trường Tĩnh Điện, Thương Aether trúng <c:bonus>${lanceTargets} mục tiêu</c:bonus>.`,
+            id: `Selama Static Field aktif, Aether Lance mengenai <c:bonus>${lanceTargets} target</c:bonus>.`,
+            kr: `정전기장이 유지되는 동안 에테르 창이 <c:bonus>대상 ${lanceTargets}명</c:bonus>을 맞힙니다.`,
+          },
+        },
+
+        tier2_left: {
+          title: {
+            en: 'Moving Storm',
+            ru: 'Блуждающая буря',
+            cz: 'Putující bouře',
+            br: 'Tempestade Móvel',
+            zh: '移動風暴',
+            fr: 'Tempête Mouvante',
+            vi: 'Bão Di Động',
+            id: 'Moving Storm',
+            kr: `움직이는 폭풍`,
+          },
+          description: {
+            en: `Static Field now <c:bonus>follows Uriel</c:bonus>.`,
+            ru: `Статическое поле теперь <c:bonus>следует за Уриэлем</c:bonus>.`,
+            cz: `Statické pole nyní <c:bonus>následuje Uriela</c:bonus>.`,
+            br: `O Campo Estático agora <c:bonus>segue Uriel</c:bonus>.`,
+            zh: `靜電力場現在會<c:bonus>跟隨烏列爾移動</c:bonus>。`,
+            fr: `Le Champ statique <c:bonus>suit désormais Uriel</c:bonus>.`,
+            vi: `Trường Tĩnh Điện giờ <c:bonus>di chuyển theo Uriel</c:bonus>.`,
+            id: `Static Field kini <c:bonus>mengikuti Uriel</c:bonus>.`,
+            kr: `정전기장이 이제 <c:bonus>우리엘을 따라다닙니다</c:bonus>.`,
+          },
+        },
+
+        tier2_right: {
+          title: {
+            en: 'Lasting Charge',
+            ru: 'Стойкий заряд',
+            cz: 'Trvalý náboj',
+            br: 'Carga Duradoura',
+            zh: '持久電荷',
+            fr: 'Charge Persistante',
+            vi: 'Điện Tích Bền Bỉ',
+            id: 'Lasting Charge',
+            kr: `지속되는 전하`,
+          },
+          description: {
+            en: `Uriel flies <c:bonus>${flyDuration} longer</c:bonus>.`,
+            ru: `Полёт Уриэля длится <c:bonus>дольше на ${flyDuration}</c:bonus>.`,
+            cz: `Uriel létá <c:bonus>o ${flyDuration} déle</c:bonus>.`,
+            br: `Uriel voa por <c:bonus>${flyDuration} a mais</c:bonus>.`,
+            zh: `烏列爾的飛行<c:bonus>持續時間延長 ${flyDuration}</c:bonus>。`,
+            fr: `Uriel vole <c:bonus>${flyDuration} de plus</c:bonus>.`,
+            vi: `Uriel bay <c:bonus>lâu hơn ${flyDuration}</c:bonus>.`,
+            id: `Uriel terbang <c:bonus>${flyDuration} lebih lama</c:bonus>.`,
+            kr: `우리엘의 <c:bonus>비행 시간이 ${flyDuration} 증가</c:bonus>합니다.`,
           },
         },
       }

@@ -23,6 +23,7 @@ import {
   KarickAbilityData,
   PuppeteerAbilityData,
   PatroklosAbilityData,
+  UrielAbilityData,
   MILISECONDS_IN_SECOND,
   // @ts-ignore
 } from 'shared'
@@ -1411,6 +1412,105 @@ const _getSpellDescriptionLang = (
       }
     }
 
+    case SpellList.URIEL_AUTOATTACK: {
+      const baseDamage = getAttackDamage(UrielAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
+
+      return {
+        en: `Uriel swings his wand, launching a magical projectile that deals ${baseDamage}.`,
+        ru: `Уриэль взмахивает жезлом, выпуская магический снаряд, который наносит ${baseDamage}.`,
+        cz: `Uriel máchne hůlkou a vyšle magický projektil, který způsobí ${baseDamage}.`,
+        br: `Uriel brande sua varinha, lançando um projétil mágico que causa ${baseDamage}.`,
+        zh: `烏列爾揮動魔杖，發射一枚魔法彈，造成 ${baseDamage}。`,
+        fr: `Uriel agite sa baguette et lance un projectile magique qui inflige ${baseDamage}.`,
+        vi: `Uriel vung đũa phép, phóng ra một quả cầu phép gây ${baseDamage}.`,
+        id: `Uriel mengayunkan tongkat sihirnya, meluncurkan proyektil magis yang memberikan ${baseDamage}.`,
+        kr: `우리엘이 지팡이를 휘둘러 ${baseDamage}의 피해를 입히는 마법 투사체를 발사합니다.`,
+      }
+    }
+
+    case SpellList.URIEL_STATIC_FIELD: {
+      const duration = getDuration(UrielAbilityData.STATIC_FIELD_DURATION)
+      const slowValue = getMovementSpeedValue(`${fixed(UrielAbilityData.STATIC_FIELD_SLOW * 100, 0)}%`)
+      const lanceDamage = getDamage(
+        UrielAbilityData.AETHER_LANCE_DAMAGE_MOD * abilityPower,
+        Shared.DamageTypes.MAGICAL,
+        UrielAbilityData.AETHER_LANCE_BASE_DAMAGE + UrielAbilityData.AETHER_LANCE_DAMAGE_PER_LEVEL * (level - 1)
+      )
+      const lanceCooldown = toSec(UrielAbilityData.AETHER_LANCE_COOLDOWN)
+      const lanceTargets = UrielAbilityData.TALENT_T1_RIGHT_AETHER_LANCE_TARGETS
+
+      const withLanceTargets = appendSentence(
+        {
+          en: `Uriel creates a Static Field at his location for ${duration}. Enemies inside are <c:leash>leashed</c:leash> (no jumps, dashes or teleports) and slowed by ${slowValue}.<br/><br/>While the field lasts, casting again fires <b>Aether Lance</b> from its center at the closest visible enemy affected by it, prioritizing heroes, dealing ${lanceDamage}. Aether Lance has its own cooldown of ${lanceCooldown}.`,
+          ru: `Уриэль создаёт на своём месте Статическое поле на ${duration}. Враги внутри получают <c:leash>привязь</c:leash> (нельзя прыгать, совершать рывки и телепортироваться) и <c:slow>замедляются</c:slow> на ${slowValue}.<br/><br/>Пока поле активно, повторное применение выпускает из его центра <b>Эфирное копьё</b> в ближайшего видимого врага под его действием (герои в приоритете), нанося ${lanceDamage}. У Эфирного копья своя перезарядка: ${lanceCooldown}.`,
+          cz: `Uriel na svém místě vytvoří Statické pole na ${duration}. Nepřátelé uvnitř jsou <c:leash>připoutáni</c:leash> (nemohou skákat, provádět výpady ani se teleportovat) a zpomaleni o ${slowValue}.<br/><br/>Dokud pole trvá, opětovné seslání vystřelí z jeho středu <b>Éterické kopí</b> na nejbližšího viditelného zasaženého nepřítele (hrdinové mají přednost) a způsobí ${lanceDamage}. Éterické kopí má vlastní přebíjení ${lanceCooldown}.`,
+          br: `Uriel cria um Campo Estático em sua posição por ${duration}. Inimigos dentro dele sofrem <c:leash>amarra</c:leash> (sem saltos, avanços ou teletransportes) e ficam ${slowValue} mais lentos.<br/><br/>Enquanto o campo durar, conjurar novamente dispara a <b>Lança de Éter</b> do centro dele no inimigo afetado visível mais próximo, priorizando heróis e causando ${lanceDamage}. A Lança de Éter tem recarga própria de ${lanceCooldown}.`,
+          zh: `烏列爾在自身位置製造靜電力場，持續 ${duration}。場內的敵人受到<c:leash>牽制</c:leash>（無法跳躍、衝刺或傳送），並<c:slow>減速</c:slow> ${slowValue}。<br/><br/>力場存在期間，再次施放會從力場中心向受其影響的最近可見敵人發射<b>以太長槍</b>（優先攻擊英雄），造成 ${lanceDamage}。以太長槍有獨立的冷卻時間：${lanceCooldown}。`,
+          fr: `Uriel crée un Champ statique à sa position pendant ${duration}. Les ennemis à l'intérieur sont <c:leash>entravés</c:leash> (ni saut, ni ruée, ni téléportation) et <c:slow>ralentis</c:slow> de ${slowValue}.<br/><br/>Tant que le champ est actif, relancer la compétence tire depuis son centre une <b>Lance d'éther</b> sur l'ennemi affecté visible le plus proche, en priorité un héros, infligeant ${lanceDamage}. La Lance d'éther a son propre temps de recharge de ${lanceCooldown}.`,
+          vi: `Uriel tạo một Trường Tĩnh Điện tại vị trí của mình trong ${duration}. Kẻ địch bên trong bị <c:leash>xiềng xích</c:leash> (không thể nhảy, lướt hay dịch chuyển) và bị làm chậm ${slowValue}.<br/><br/>Khi trường còn tồn tại, dùng lại kỹ năng sẽ bắn <b>Thương Aether</b> từ tâm trường vào kẻ địch gần nhất đang bị ảnh hưởng và có thể nhìn thấy, ưu tiên tướng, gây ${lanceDamage}. Thương Aether có thời gian hồi riêng là ${lanceCooldown}.`,
+          id: `Uriel menciptakan Static Field di posisinya selama ${duration}. Musuh di dalamnya terkena <c:leash>leash</c:leash> (tidak bisa melompat, dash, atau teleport) dan diperlambat sebesar ${slowValue}.<br/><br/>Selama field aktif, memakai skill ini lagi menembakkan <b>Aether Lance</b> dari pusatnya ke musuh terdekat yang terlihat dan terkena efeknya, dengan prioritas hero, memberikan ${lanceDamage}. Aether Lance memiliki cooldown sendiri selama ${lanceCooldown}.`,
+          kr: `우리엘이 자신의 위치에 ${duration} 동안 정전기장을 생성합니다. 안에 있는 적은 <c:leash>구속</c:leash>되어 점프, 돌진, 순간이동을 할 수 없고, ${slowValue}만큼 둔화됩니다.<br/><br/>정전기장이 유지되는 동안 다시 사용하면 정전기장 중심에서 영향을 받는 가장 가까운 보이는 적(영웅 우선)에게 <b>에테르 창</b>을 발사해 ${lanceDamage}의 피해를 입힙니다. 에테르 창의 재사용 대기시간은 별도로 ${lanceCooldown}입니다.`,
+        },
+        {
+          en: ` Aether Lance hits up to ${lanceTargets} targets.`,
+          ru: ` Эфирное копьё поражает до ${lanceTargets} целей.`,
+          cz: ` Éterické kopí zasáhne až ${lanceTargets} cíle.`,
+          br: ` A Lança de Éter atinge até ${lanceTargets} alvos.`,
+          zh: `以太長槍最多可擊中 ${lanceTargets} 個目標。`,
+          fr: ` La Lance d'éther touche jusqu'à ${lanceTargets} cibles.`,
+          vi: ` Thương Aether trúng tối đa ${lanceTargets} mục tiêu.`,
+          id: ` Aether Lance mengenai hingga ${lanceTargets} target.`,
+          kr: ` 에테르 창이 최대 ${lanceTargets}명의 대상을 맞힙니다.`,
+        },
+        hasTalent(Shared.TALENT.RIGHT_UPGRADE, 0)
+      )
+
+      return appendSentence(
+        withLanceTargets,
+        {
+          en: ` Static Field follows Uriel.`,
+          ru: ` Статическое поле следует за Уриэлем.`,
+          cz: ` Statické pole následuje Uriela.`,
+          br: ` O Campo Estático segue Uriel.`,
+          zh: `靜電力場會跟隨烏列爾移動。`,
+          fr: ` Le Champ statique suit Uriel.`,
+          vi: ` Trường Tĩnh Điện di chuyển theo Uriel.`,
+          id: ` Static Field mengikuti Uriel.`,
+          kr: ` 정전기장이 우리엘을 따라다닙니다.`,
+        },
+        hasTalent(Shared.TALENT.LEFT_UPGRADE, 1)
+      )
+    }
+
+    case SpellList.URIEL_FLY: {
+      const duration = getDuration(
+        hasTalent(Shared.TALENT.RIGHT_UPGRADE, 1)
+          ? UrielAbilityData.FLY_DURATION + UrielAbilityData.TALENT_T2_RIGHT_FLY_DURATION
+          : UrielAbilityData.FLY_DURATION
+      )
+      const damageModifier = hasTalent(Shared.TALENT.LEFT_UPGRADE, 0)
+        ? 1 + UrielAbilityData.TALENT_T1_LEFT_FLYING_LANCE_DAMAGE_BONUS
+        : 1
+      const lanceDamage = getDamage(
+        UrielAbilityData.FLYING_LANCE_DAMAGE_MOD * abilityPower * damageModifier,
+        Shared.DamageTypes.MAGICAL,
+        UrielAbilityData.FLYING_LANCE_BASE_DAMAGE * damageModifier
+      )
+
+
+      return {
+        en: `Uriel spreads his wings and flies for ${duration}. Jump moves him up and down moves him down, even through platforms.<br/><br/>While flying, <b>Aether Lance</b> burns in the direction Uriel is facing, dealing ${lanceDamage} per second to every enemy it touches. Uriel cannot attack while flying.`,
+        ru: `Уриэль расправляет крылья и летает ${duration}. Прыжок поднимает его вверх, движение вниз опускает, в том числе сквозь платформы.<br/><br/>В полёте <b>Эфирное копьё</b> непрерывно горит в направлении взгляда Уриэля и наносит ${lanceDamage} в секунду всем задетым врагам. Во время полёта Уриэль не может атаковать.`,
+        cz: `Uriel roztáhne křídla a ${duration} létá. Skok ho zvedá nahoru a pohyb dolů ho snáší, i skrz plošiny.<br/><br/>Během letu hoří <b>Éterické kopí</b> ve směru, kterým se Uriel dívá, a všem zasaženým nepřátelům způsobuje ${lanceDamage} za sekundu. Během letu Uriel nemůže útočit.`,
+        br: `Uriel abre suas asas e voa por ${duration}. Pular o faz subir e mover para baixo o faz descer, até através de plataformas.<br/><br/>Durante o voo, a <b>Lança de Éter</b> queima na direção em que Uriel está olhando, causando ${lanceDamage} por segundo a cada inimigo atingido. Uriel não pode atacar enquanto voa.`,
+        zh: `烏列爾展開雙翼飛行，持續 ${duration}。跳躍鍵使他上升，向下鍵使他下降，並可穿過平台。<br/><br/>飛行期間，<b>以太長槍</b>會持續朝烏列爾面對的方向燃燒，每秒對觸及的所有敵人造成 ${lanceDamage}。飛行期間烏列爾無法攻擊。`,
+        fr: `Uriel déploie ses ailes et vole pendant ${duration}. Sauter le fait monter et aller vers le bas le fait descendre, même à travers les plateformes.<br/><br/>En vol, la <b>Lance d'éther</b> brûle dans la direction où Uriel regarde et inflige ${lanceDamage} par seconde à chaque ennemi touché. Uriel ne peut pas attaquer en vol.`,
+        vi: `Uriel dang cánh và bay trong ${duration}. Nhảy để bay lên, đi xuống để hạ xuống, kể cả xuyên qua bệ đứng.<br/><br/>Khi bay, <b>Thương Aether</b> thiêu đốt theo hướng Uriel đang nhìn, gây ${lanceDamage} mỗi giây lên mọi kẻ địch chạm phải. Uriel không thể tấn công khi đang bay.`,
+        id: `Uriel membentangkan sayapnya dan terbang selama ${duration}. Lompat membuatnya naik dan bergerak ke bawah membuatnya turun, bahkan menembus platform.<br/><br/>Saat terbang, <b>Aether Lance</b> menyala ke arah Uriel menghadap dan memberikan ${lanceDamage} per detik kepada setiap musuh yang terkena. Uriel tidak dapat menyerang saat terbang.`,
+        kr: `우리엘이 날개를 펼치고 ${duration} 동안 비행합니다. 점프로 상승하고 아래로 이동하면 하강하며, 발판도 통과합니다.<br/><br/>비행 중에는 <b>에테르 창</b>이 우리엘이 바라보는 방향으로 계속 타오르며 닿는 모든 적에게 매초 ${lanceDamage}의 피해를 입힙니다. 비행하는 동안에는 공격할 수 없습니다.`,
+      }
+    }
+
     /** Default */
     case SpellList.RECALL:
       return {
@@ -1450,6 +1550,7 @@ const _getSpellNameLang = (id: SpellList): { [key in string]: string } => {
     case SpellList.SEER_ATTACK:
     case SpellList.KARICK_ATTACK:
     case SpellList.PATROKLOS_AUTOATTACK:
+    case SpellList.URIEL_AUTOATTACK:
       return {
         en: 'Basic Attack',
         ru: 'Атака',
@@ -1944,6 +2045,45 @@ const _getSpellNameLang = (id: SpellList): { [key in string]: string } => {
         vi: 'Thiên Phán',
         id: 'Divine Reckoning',
         kr: `신성한 심판`,
+      }
+
+    case SpellList.URIEL_STATIC_FIELD:
+      return {
+        en: 'Static Field',
+        ru: 'Статическое поле',
+        cz: 'Statické pole',
+        br: 'Campo Estático',
+        zh: '靜電力場',
+        fr: 'Champ Statique',
+        vi: 'Trường Tĩnh Điện',
+        id: 'Static Field',
+        kr: `정전기장`,
+      }
+
+    case SpellList.URIEL_AETHER_LANCE:
+      return {
+        en: 'Aether Lance',
+        ru: 'Эфирное копьё',
+        cz: 'Éterické kopí',
+        br: 'Lança de Éter',
+        zh: '以太長槍',
+        fr: "Lance d'Éther",
+        vi: 'Thương Aether',
+        id: 'Aether Lance',
+        kr: `에테르 창`,
+      }
+
+    case SpellList.URIEL_FLY:
+      return {
+        en: 'Ascension',
+        ru: 'Вознесение',
+        cz: 'Vzestup',
+        br: 'Ascensão',
+        zh: '飛昇',
+        fr: 'Ascension',
+        vi: 'Thăng Thiên',
+        id: 'Ascension',
+        kr: `승천`,
       }
 
     /** Default */
