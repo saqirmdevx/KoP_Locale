@@ -1813,6 +1813,7 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
 
     case Shared.HEROES.URIEL: {
       const flyingLanceDamageBonus = fixed(UrielAbilityData.TALENT_T1_LEFT_FLYING_LANCE_DAMAGE_BONUS * 100, 0)
+      const flyingLanceDistanceBonus = fixed(UrielAbilityData.TALENT_T1_LEFT_FLYING_LANCE_DISTANCE_BONUS * 100, 0)
       const lanceTargets = UrielAbilityData.TALENT_T1_RIGHT_AETHER_LANCE_TARGETS
       const flyDuration = toSec(UrielAbilityData.TALENT_T2_RIGHT_FLY_DURATION)
 
@@ -1830,15 +1831,15 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
             kr: `작열하는 비행`,
           },
           description: {
-            en: `Aether Lance deals <c:magical>${flyingLanceDamageBonus}% more damage</c:magical> while flying.`,
-            ru: `В полёте Эфирное копьё наносит на <c:magical>${flyingLanceDamageBonus}% больше урона</c:magical>.`,
-            cz: `Éterické kopí způsobuje během letu o <c:magical>${flyingLanceDamageBonus}% větší poškození</c:magical>.`,
-            br: `A Lança de Éter causa <c:magical>${flyingLanceDamageBonus}% mais dano</c:magical> durante o voo.`,
-            zh: `飛行期間，以太長槍造成的<c:magical>傷害提高 ${flyingLanceDamageBonus}%</c:magical>。`,
-            fr: `En vol, la Lance d'éther inflige <c:magical>${flyingLanceDamageBonus}% de dégâts supplémentaires</c:magical>.`,
-            vi: `Khi bay, Thương Aether gây thêm <c:magical>${flyingLanceDamageBonus}% sát thương</c:magical>.`,
-            id: `Saat terbang, Aether Lance memberikan <c:magical>${flyingLanceDamageBonus}% kerusakan lebih besar</c:magical>.`,
-            kr: `비행 중 에테르 창의 <c:magical>피해가 ${flyingLanceDamageBonus}% 증가</c:magical>합니다.`,
+            en: `While flying, Aether Lance deals <c:magical>${flyingLanceDamageBonus}% more damage</c:magical> and reaches <c:bonus>${flyingLanceDistanceBonus}% farther</c:bonus>.`,
+            ru: `В полёте Эфирное копьё наносит на <c:magical>${flyingLanceDamageBonus}% больше урона</c:magical>, а его дальность <c:bonus>увеличена на ${flyingLanceDistanceBonus}%</c:bonus>.`,
+            cz: `Éterické kopí způsobuje během letu o <c:magical>${flyingLanceDamageBonus}% větší poškození</c:magical> a má <c:bonus>o ${flyingLanceDistanceBonus}% delší dosah</c:bonus>.`,
+            br: `Durante o voo, a Lança de Éter causa <c:magical>${flyingLanceDamageBonus}% mais dano</c:magical> e tem <c:bonus>${flyingLanceDistanceBonus}% mais alcance</c:bonus>.`,
+            zh: `飛行期間，以太長槍造成的<c:magical>傷害提高 ${flyingLanceDamageBonus}%</c:magical>，<c:bonus>射程增加 ${flyingLanceDistanceBonus}%</c:bonus>。`,
+            fr: `En vol, la Lance d'éther inflige <c:magical>${flyingLanceDamageBonus}% de dégâts supplémentaires</c:magical> et gagne <c:bonus>${flyingLanceDistanceBonus}% de portée</c:bonus>.`,
+            vi: `Khi bay, Thương Aether gây thêm <c:magical>${flyingLanceDamageBonus}% sát thương</c:magical> và <c:bonus>tăng ${flyingLanceDistanceBonus}% tầm bắn</c:bonus>.`,
+            id: `Saat terbang, Aether Lance memberikan <c:magical>${flyingLanceDamageBonus}% kerusakan lebih besar</c:magical> dan <c:bonus>jangkauannya ${flyingLanceDistanceBonus}% lebih jauh</c:bonus>.`,
+            kr: `비행 중 에테르 창의 <c:magical>피해가 ${flyingLanceDamageBonus}%</c:magical>, <c:bonus>사거리가 ${flyingLanceDistanceBonus}%</c:bonus> 증가합니다.`,
           },
         },
 
