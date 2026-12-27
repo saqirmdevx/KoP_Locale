@@ -31,6 +31,7 @@ import { appendSentence } from './passives'
 import type { IAbilityTooltipsDataFinal } from '../abilityLangData'
 // @ts-ignore
 import {
+  getAttackDamage,
   getControlDuration,
   getBuffValue,
   getDamage,
@@ -57,7 +58,7 @@ const _getSpellDescriptionLang = (
   switch (id) {
     /** Kumihu  */
     case SpellList.KUMIHU_AUTOATTACK: {
-      const basic_damage = getDamage(KumihuAbilityData.AUTOATTACK_MOD_DAMAGE * damage)
+      const basic_damage = getAttackDamage(KumihuAbilityData.AUTOATTACK_MOD_DAMAGE, damage, abilityPower)
 
       return {
         en: `Kumihu fires 3 projectiles. Each projectile deals ${basic_damage}.`,
@@ -114,7 +115,7 @@ const _getSpellDescriptionLang = (
 
     /** Sparrow */
     case SpellList.SPARROW_AUTOATTACK: {
-      const base_damage = getDamage(SparrowAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const base_damage = getAttackDamage(SparrowAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Sparrow swings her sword, dealing ${base_damage}.`,
@@ -169,7 +170,7 @@ const _getSpellDescriptionLang = (
 
     /** I'Ceat */
     case SpellList.ICEAT_AUTOATTACK: {
-      const base_damage = getDamage(ICeatAbilityData.AUTOATTACK_MOD_DAMAGE * damage)
+      const base_damage = getAttackDamage(ICeatAbilityData.AUTOATTACK_MOD_DAMAGE, damage, abilityPower)
       return {
         en: `I'ceat hurls an arcing snowball, dealing ${base_damage} in a small area.`,
         ru: `Ай'сит швырает снежок по дуге, нанося ${base_damage}.`,
@@ -261,7 +262,7 @@ const _getSpellDescriptionLang = (
 
     /** Belle */
     case SpellList.BELLE_AUTOATTACK: {
-      const baseDamage = getDamage(BelleAbilityData.AUTOATTACK_MOD_DAMAGE * damage)
+      const baseDamage = getAttackDamage(BelleAbilityData.AUTOATTACK_MOD_DAMAGE, damage, abilityPower)
       return {
         en: `Belle fires an explosive thorn from her wand, dealing ${baseDamage} in a small area.`,
         ru: `Белла выпускает взрывной шип из своей палочки, наносящий ${baseDamage}.`,
@@ -362,7 +363,7 @@ const _getSpellDescriptionLang = (
 
     /** Thomas */
     case SpellList.THOMAS_AUTOATTACK: {
-      const baseDamage = getDamage(ThomasAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(ThomasAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
       return {
         en: `Thomas slashes with his katana, dealing ${baseDamage}.`,
         ru: `Томас взмахивает катаной, нанося ${baseDamage}.`,
@@ -438,7 +439,7 @@ const _getSpellDescriptionLang = (
     }
     /** Veil */
     case SpellList.VEIL_AUTOATTACK: {
-      const base_damage = getDamage(VeilAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const base_damage = getAttackDamage(VeilAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Veil slashes with her weapons, dealing ${base_damage}.`,
@@ -522,7 +523,7 @@ const _getSpellDescriptionLang = (
 
     /** Flin  */
     case SpellList.FLIN_AUTOATTACK: {
-      const basic_damage = getDamage(FlinAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const basic_damage = getAttackDamage(FlinAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Flin fires an arrow, dealing ${basic_damage}.`,
@@ -588,7 +589,7 @@ const _getSpellDescriptionLang = (
     /** Kira  */
     case SpellList.KIRA_AUTOATTACK: {
       const enhancedDuration = getDuration(KiraAbilityData.PASSIVE_ENHANCED_STATE_DURATION)
-      const basic_damage = getDamage(KiraAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const basic_damage = getAttackDamage(KiraAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       const enh_damage_heal = getDamage(
         KiraAbilityData.PASSIVE_ENHANCED_STATE_DAMAGE_MOD * abilityPower,
@@ -688,7 +689,7 @@ const _getSpellDescriptionLang = (
 
     /** Hazel  */
     case SpellList.HAZEL_AUTOATTACK: {
-      const baseDamage = getDamage(HazelAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(HazelAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Hazel strikes with her hammer, dealing ${baseDamage}.`,
@@ -763,7 +764,7 @@ const _getSpellDescriptionLang = (
 
     /** Arel  */
     case SpellList.AREL_AUTOATTACK: {
-      const baseDamage = getDamage(ArelAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(ArelAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Arel fires a bullet from his gun, dealing ${baseDamage}.`,
@@ -832,7 +833,7 @@ const _getSpellDescriptionLang = (
 
     /** Alvar  */
     case SpellList.ALVAR_ATTACK: {
-      const baseDamage = getDamage(AlvarAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(AlvarAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Alvar attacks with a punch, dealing ${baseDamage}.`,
@@ -908,7 +909,7 @@ const _getSpellDescriptionLang = (
 
     /** Foxy  */
     case SpellList.FOXY_ATTACK: {
-      const baseDamage = getDamage(FoxyAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(FoxyAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Foxy fires a bullet from his gun, dealing ${baseDamage}.`,
@@ -991,7 +992,7 @@ const _getSpellDescriptionLang = (
     }
 
     case SpellList.MAGDALENE_ATTACK: {
-      const baseDamage = getDamage(MagdaleneAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(MagdaleneAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Magdalene sends out a burst of energy from her dark scythe, dealing ${baseDamage}.`,
@@ -1060,7 +1061,7 @@ const _getSpellDescriptionLang = (
     }
 
     case SpellList.PRIM_ATTACK: {
-      const baseDamage = getDamage(MagdaleneAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(PrimAbilityData.AUTOATTACK_MOD_DAMAGE, damage, abilityPower)
 
       return {
         en: `Prim throws 3 sharp pieces of iron that deal ${baseDamage} when hitting an enemy unit.`,
@@ -1147,7 +1148,7 @@ const _getSpellDescriptionLang = (
     }
 
     case SpellList.SEER_ATTACK: {
-      const baseDamage = getDamage(SeerAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(SeerAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Seer fires a bolt of energy that deals ${baseDamage} to the first enemy hit.`,
@@ -1225,7 +1226,7 @@ const _getSpellDescriptionLang = (
       }
     }
     case SpellList.KARICK_ATTACK: {
-      const baseDamage = getDamage(KarickAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(KarickAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Karick launches a spirit-bound projectile, dealing ${baseDamage}.`,
@@ -1295,7 +1296,7 @@ const _getSpellDescriptionLang = (
     }
 
     case SpellList.PUPPETEER_COMMAND_STRIKE: {
-      const baseDamage = getDamage(PuppeteerAbilityData.COMMAND_STRIKE_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(PuppeteerAbilityData.COMMAND_STRIKE_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `The puppet strikes all enemies around its current position, dealing ${baseDamage}.`,
@@ -1353,7 +1354,7 @@ const _getSpellDescriptionLang = (
     }
 
     case SpellList.PATROKLOS_AUTOATTACK: {
-      const baseDamage = getDamage(PatroklosAbilityData.AUTOATTACK_DAMAGE_MOD * damage)
+      const baseDamage = getAttackDamage(PatroklosAbilityData.AUTOATTACK_DAMAGE_MOD, damage, abilityPower)
 
       return {
         en: `Patroklos delivers a heavy melee strike, dealing ${baseDamage}.`,

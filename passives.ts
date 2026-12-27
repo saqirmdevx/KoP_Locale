@@ -26,6 +26,7 @@ import type { IAbilityTooltipsDataFinal } from '../abilityLangData'
 // @ts-ignore
 import {
   colorize,
+  getAttackDamage,
   getBuffValue,
   getControlDuration,
   getDamage,
@@ -275,9 +276,10 @@ const _getPassiveDescriptionLang = (hero: Shared.HEROES, unitStats: PassiveDescr
       const damageModifier =
         SparrowAbilityData.PASSIVE_ENHANCED_ATTACK_DMG_MODIFIER +
         (hasTalent(Shared.TALENT.LEFT_UPGRADE, 1) ? SparrowAbilityData.TALENT_T2_LEFT_ENHANCED_ATTACK_DMG_MODIFIER : 0)
-      const enhancedDamage = getDamage(
-        fixed(damageModifier * damage, 1),
-        Shared.DamageTypes.PHYSICAL,
+      const enhancedDamage = getAttackDamage(
+        damageModifier,
+        damage,
+        abilityPower,
         SparrowAbilityData.PASSIVE_ENHANCED_ATTACK_BASE_DAMAGE
       )
 
@@ -434,7 +436,7 @@ const _getPassiveDescriptionLang = (hero: Shared.HEROES, unitStats: PassiveDescr
       const enhancedDamageModifier =
         ArelAbilityData.PASSIVE_ENHANCED_ATTACK_DAMAGE_MOD +
         (hasTalent(Shared.TALENT.LEFT_UPGRADE, 0) ? ArelAbilityData.TALENT_T1_LEFT_ENHANCED_ATTACK_DAMAGE_MOD : 0)
-      const enhancedDamage = getDamage(enhancedDamageModifier * damage)
+      const enhancedDamage = getAttackDamage(enhancedDamageModifier, damage, abilityPower)
 
       return {
         en: `Whenever Arel uses an ability, he loads another bullet in his gun. His next Basic Attack fires that additional bullet, dealing a bonus ${enhancedDamage}.`,
