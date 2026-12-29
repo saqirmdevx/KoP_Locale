@@ -848,15 +848,15 @@ const _getLocaleItemDescription = (
           kr: `사냥꾼의 장궁`,
         },
         descPassive: {
-          en: `Grants Hunter's Focus. <c:movespeed>Gain ${moveSpeed}% Movement Speed</c:movespeed> and <c:dispel>immunity to slow effects</c:dispel>.`,
-          ru: `Даёт эффект Охотничьего фокуса. <c:movespeed>Увеличивает скорость передвижения на ${moveSpeed}%</c:movespeed> и даёт <c:dispel>иммунитет к замедлениям</c:dispel>.`,
-          br: `Concede Foco do Caçador. <c:movespeed>Aumenta a Velocidade de Movimento em ${moveSpeed}%</c:movespeed> e concede <c:dispel>imunidade a lentidão</c:dispel>.`,
-          fr: `Confère Focus du chasseur. <c:movespeed>Augmente la vitesse de déplacement de ${moveSpeed}%</c:movespeed> et accorde une <c:dispel>immunité aux ralentissements</c:dispel>.`,
-          zh: `獲得獵人專注。<c:movespeed>提高 ${moveSpeed}% 移動速度</c:movespeed>並<c:dispel>免疫減速效果</c:dispel>。`,
-          cz: `Dává Lovecké soustředění. <c:movespeed>Zvyšuje rychlost pohybu o ${moveSpeed}%</c:movespeed> a poskytuje <c:dispel>imunitu vůči zpomalení</c:dispel>.`,
-          vi: `Cho hiệu ứng Tập Trung Thợ Săn. <c:movespeed>Tăng ${moveSpeed}% tốc độ di chuyển</c:movespeed> và <c:dispel>miễn nhiễm làm chậm</c:dispel>.`,
-          id: `Memberikan Fokus Pemburu. <c:movespeed>Meningkatkan Movement Speed sebesar ${moveSpeed}%</c:movespeed> dan memberikan <c:dispel>kekebalan terhadap efek slow</c:dispel>.`,
-          kr: `사냥꾼의 집중을 얻습니다. <c:movespeed>이동 속도 ${moveSpeed}%</c:movespeed>을 얻고 <c:dispel>둔화 효과에 면역</c:dispel>이 됩니다.`,
+          en: `Grants Hunter's Focus. <c:movespeed>Gain ${moveSpeed}% Movement Speed</c:movespeed> and <c:dispel>immunity to slow effects and Leash</c:dispel>.`,
+          ru: `Даёт эффект Охотничьего фокуса. <c:movespeed>Увеличивает скорость передвижения на ${moveSpeed}%</c:movespeed> и даёт <c:dispel>иммунитет к замедлениям и привязи</c:dispel>.`,
+          br: `Concede Foco do Caçador. <c:movespeed>Aumenta a Velocidade de Movimento em ${moveSpeed}%</c:movespeed> e concede <c:dispel>imunidade a lentidão e amarra</c:dispel>.`,
+          fr: `Confère Focus du chasseur. <c:movespeed>Augmente la vitesse de déplacement de ${moveSpeed}%</c:movespeed> et accorde une <c:dispel>immunité aux ralentissements et à l'entrave</c:dispel>.`,
+          zh: `獲得獵人專注。<c:movespeed>提高 ${moveSpeed}% 移動速度</c:movespeed>並<c:dispel>免疫減速與牽制效果</c:dispel>。`,
+          cz: `Dává Lovecké soustředění. <c:movespeed>Zvyšuje rychlost pohybu o ${moveSpeed}%</c:movespeed> a poskytuje <c:dispel>imunitu vůči zpomalení a připoutání</c:dispel>.`,
+          vi: `Cho hiệu ứng Tập Trung Thợ Săn. <c:movespeed>Tăng ${moveSpeed}% tốc độ di chuyển</c:movespeed> và <c:dispel>miễn nhiễm làm chậm và xiềng xích</c:dispel>.`,
+          id: `Memberikan Fokus Pemburu. <c:movespeed>Meningkatkan Movement Speed sebesar ${moveSpeed}%</c:movespeed> dan memberikan <c:dispel>kekebalan terhadap efek slow dan leash</c:dispel>.`,
+          kr: `사냥꾼의 집중을 얻습니다. <c:movespeed>이동 속도 ${moveSpeed}%</c:movespeed>을 얻고 <c:dispel>둔화 및 구속 효과에 면역</c:dispel>이 됩니다.`,
         },
       }
     }
@@ -1632,6 +1632,7 @@ const _getLocaleItemDescription = (
 
     case ItemList.Void_Armor: {
       const moveSpeed = fixed(ItemAbilityData.VOID_ARMOR_MOVESPEED_BONUS * 100, 1)
+      const breakDuration = ItemAbilityData.VOID_ARMOR_BREAK_BONUS_DURATION / 1000
 
       return {
         name: {
@@ -1646,15 +1647,15 @@ const _getLocaleItemDescription = (
           kr: `공허의 갑옷`,
         },
         descActive: {
-          en: `Grants <c:bonus>invisibility</c:bonus> and <c:movespeed>+${moveSpeed}% Movement Speed</c:movespeed>.\n\nCasting an Ability or attacking breaks invisibility and grants an additional <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} Attack Damage</c:armor>, while the <c:movespeed>Movement Speed bonus</c:movespeed> is maintained.`,
-          ru: `Даёт <c:bonus>невидимость</c:bonus> и <c:movespeed>+${moveSpeed}% к скорости передвижения</c:movespeed>.\n\nПрименение способности или атака снимает невидимость и даёт дополнительно <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} силы атаки</c:armor>, при этом <c:movespeed>бонус скорости передвижения</c:movespeed> сохраняется.`,
-          br: `Concede <c:bonus>invisibilidade</c:bonus> e <c:movespeed>+${moveSpeed}% de Velocidade de Movimento</c:movespeed>.\n\nUsar habilidades ou atacar remove a invisibilidade e concede adicionalmente <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} de Dano de Ataque</c:armor>, mantendo o <c:movespeed>bônus de Velocidade de Movimento</c:movespeed>.`,
-          fr: `Confère <c:bonus>l'invisibilité</c:bonus> et <c:movespeed>+${moveSpeed}% de vitesse de déplacement</c:movespeed>.\n\nLancer une capacité ou attaquer supprime l'invisibilité et accorde en plus <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} de dégâts d'attaque</c:armor>, tandis que le <c:movespeed>bonus de vitesse de déplacement</c:movespeed> est conservé.`,
-          zh: `獲得<c:bonus>隱身</c:bonus>並<c:movespeed>提高 ${moveSpeed}% 移動速度</c:movespeed>。\n\n施放技能或攻擊會解除隱身，並額外獲得 <c:armor>${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} 攻擊力</c:armor>，<c:movespeed>移動速度加成</c:movespeed>則會保留。`,
-          cz: `Získáš <c:bonus>neviditelnost</c:bonus> a <c:movespeed>+${moveSpeed}% rychlosti pohybu</c:movespeed>.\n\nPoužití schopnosti nebo útok zruší neviditelnost a navíc poskytne <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} poškození útoku</c:armor>, zatímco <c:movespeed>bonus rychlosti pohybu</c:movespeed> zůstává zachován.`,
-          vi: `Nhận <c:bonus>trạng thái tàng hình</c:bonus> và <c:movespeed>+${moveSpeed}% Tốc Độ Di Chuyển</c:movespeed>.\n\nDùng kỹ năng hoặc tấn công sẽ hủy tàng hình và nhận thêm +<c:armor>${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} Sát Thương Vật Lý</c:armor>, trong khi <c:movespeed>bonus Tốc Độ Di Chuyển</c:movespeed> vẫn được duy trì.`,
-          id: `Memberikan <c:bonus>invisibilitas</c:bonus> dan <c:movespeed>+${moveSpeed}% Kecepatan Gerak</c:movespeed>.\n\nMenggunakan kemampuan atau menyerang akan menghilangkan invisibilitas dan memberikan tambahan <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} Damage</c:armor>, sementara <c:movespeed>bonus Kecepatan Gerak</c:movespeed> tetap bertahan.`,
-          kr: `<c:bonus>은신</c:bonus> 상태가 되며 <c:movespeed>이동 속도 +${moveSpeed}%</c:movespeed>를 얻습니다.\n\n스킬을 시전하거나 공격하면 은신이 해제되고 추가로 <c:armor>공격력 +${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE}</c:armor>를 얻으며, <c:movespeed>이동 속도 증가 효과</c:movespeed>는 유지됩니다.`,
+          en: `Grants <c:bonus>invisibility</c:bonus> and <c:movespeed>+${moveSpeed}% Movement Speed</c:movespeed>.\n\nCasting an Ability or attacking breaks invisibility. For ${breakDuration} seconds afterwards, you gain <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} Attack Damage</c:armor> and keep the <c:movespeed>Movement Speed bonus</c:movespeed>.`,
+          ru: `Даёт <c:bonus>невидимость</c:bonus> и <c:movespeed>+${moveSpeed}% к скорости передвижения</c:movespeed>.\n\nПрименение способности или атака снимает невидимость. После этого в течение ${breakDuration} сек. вы получаете <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} силы атаки</c:armor> и сохраняете <c:movespeed>бонус скорости передвижения</c:movespeed>.`,
+          br: `Concede <c:bonus>invisibilidade</c:bonus> e <c:movespeed>+${moveSpeed}% de Velocidade de Movimento</c:movespeed>.\n\nUsar habilidades ou atacar remove a invisibilidade. Pelos ${breakDuration} segundos seguintes, você recebe <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} de Dano de Ataque</c:armor> e mantém o <c:movespeed>bônus de Velocidade de Movimento</c:movespeed>.`,
+          fr: `Confère <c:bonus>l'invisibilité</c:bonus> et <c:movespeed>+${moveSpeed}% de vitesse de déplacement</c:movespeed>.\n\nLancer une capacité ou attaquer supprime l'invisibilité. Pendant les ${breakDuration} secondes suivantes, vous gagnez <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} de dégâts d'attaque</c:armor> et conservez le <c:movespeed>bonus de vitesse de déplacement</c:movespeed>.`,
+          zh: `獲得<c:bonus>隱身</c:bonus>並<c:movespeed>提高 ${moveSpeed}% 移動速度</c:movespeed>。\n\n施放技能或攻擊會解除隱身。之後 ${breakDuration} 秒內，你會獲得 <c:armor>${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} 攻擊力</c:armor>，並保留<c:movespeed>移動速度加成</c:movespeed>。`,
+          cz: `Získáš <c:bonus>neviditelnost</c:bonus> a <c:movespeed>+${moveSpeed}% rychlosti pohybu</c:movespeed>.\n\nPoužití schopnosti nebo útok zruší neviditelnost. Následujících ${breakDuration} sekundy máš <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} poškození útoku</c:armor> a ponecháš si <c:movespeed>bonus rychlosti pohybu</c:movespeed>.`,
+          vi: `Nhận <c:bonus>trạng thái tàng hình</c:bonus> và <c:movespeed>+${moveSpeed}% Tốc Độ Di Chuyển</c:movespeed>.\n\nDùng kỹ năng hoặc tấn công sẽ hủy tàng hình. Trong ${breakDuration} giây sau đó, bạn nhận <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} Sát Thương Vật Lý</c:armor> và giữ nguyên <c:movespeed>bonus Tốc Độ Di Chuyển</c:movespeed>.`,
+          id: `Memberikan <c:bonus>invisibilitas</c:bonus> dan <c:movespeed>+${moveSpeed}% Kecepatan Gerak</c:movespeed>.\n\nMenggunakan kemampuan atau menyerang akan menghilangkan invisibilitas. Selama ${breakDuration} detik setelahnya, kamu mendapatkan <c:armor>+${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE} Damage</c:armor> dan mempertahankan <c:movespeed>bonus Kecepatan Gerak</c:movespeed>.`,
+          kr: `<c:bonus>은신</c:bonus> 상태가 되며 <c:movespeed>이동 속도 +${moveSpeed}%</c:movespeed>를 얻습니다.\n\n스킬을 시전하거나 공격하면 은신이 해제됩니다. 이후 ${breakDuration}초 동안 <c:armor>공격력 +${ItemAbilityData.VOID_ARMOR_BONUS_DAMAGE}</c:armor>를 얻으며, <c:movespeed>이동 속도 증가 효과</c:movespeed>는 유지됩니다.`,
         },
       }
     }
