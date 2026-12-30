@@ -926,7 +926,7 @@ const _getSpellDescriptionLang = (
     }
 
     case SpellList.FOXY_RAPID_FIRE: {
-      const baseDamage = getDamage(FoxyAbilityData.RAPID_FIRE_DAMAGE_MULTIPLIER * damage)
+      const baseDamage = getAttackDamage(FoxyAbilityData.RAPID_FIRE_DAMAGE_MULTIPLIER, damage, abilityPower)
 
       return {
         en: `Foxy channels his weapon, lowering his movement speed and rapidly firing a barrage of bullets. Each bullet deals ${baseDamage}. <br/><b>Rapid Fire attack rate scales with Attack Speed.</b>`,
