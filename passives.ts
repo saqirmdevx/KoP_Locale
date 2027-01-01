@@ -576,20 +576,18 @@ const _getPassiveDescriptionLang = (hero: Shared.HEROES, unitStats: PassiveDescr
     case Shared.HEROES.KARICK: {
       const stackDuration = getDuration(KarickAbilityData.PASSIVE_VERDANT_MARK_STACK_DURATION)
       const maxStacks = KarickAbilityData.PASSIVE_VERDANT_MARK_MAX_STACKS
-      const tenacityPerStack = fixed(KarickAbilityData.PASSIVE_VERDANT_MARK_TENACITY_REDUCTION_PER_STACK * 100, 0)
-      const tenacityMax = fixed(KarickAbilityData.PASSIVE_VERDANT_MARK_TENACITY_REDUCTION_PER_STACK * 100 * maxStacks, 0)
-      const groveMarkStacks = KarickAbilityData.PASSIVE_VERDANT_MARK_STACKS_PER_ABILITY
+      const stacksPerHit = KarickAbilityData.PASSIVE_VERDANT_MARK_STACKS_PER_HIT
 
       return {
-        en: `Hero hits apply a stack of Verdant Mark for ${stackDuration}, up to ${maxStacks} stacks. Each stack reduces the target's Tenacity by ${tenacityPerStack}% (up to ${tenacityMax}%). Negative Tenacity increases Crowd Control duration instead. Bramble Snap and Wrath of the Grove also apply ${groveMarkStacks} stack before they hit.`,
-        ru: `Попадания по героям накладывают заряд Verdant Mark на ${stackDuration}, до ${maxStacks} зарядов. Каждый заряд снижает Упорство цели на ${tenacityPerStack}% (до ${tenacityMax}%). Отрицательное Упорство, наоборот, увеличивает длительность эффектов контроля. Bramble Snap и Wrath of the Grove также накладывают ${groveMarkStacks} заряд перед попаданием.`,
-        cz: `Zásahy hrdinů aplikují stack Verdant Mark na ${stackDuration}, až do ${maxStacks} stacků. Každý stack snižuje houževnatost cíle o ${tenacityPerStack}% (maximálně ${tenacityMax}%). Záporná houževnatost naopak zvyšuje dobu trvání efektů kontroly. Bramble Snap a Wrath of the Grove také aplikují ${groveMarkStacks} stack před zásahem.`,
-        zh: `命中英雄会施加一层 Verdant Mark，持续 ${stackDuration}，最多叠加 ${maxStacks} 层。每层使目标韌性降低 ${tenacityPerStack}%（最多降低 ${tenacityMax}%）。负韌性反而会增加控制效果的持续时间。Bramble Snap 与 Wrath of the Grove 也会在命中前施加 ${groveMarkStacks} 层。`,
-        fr: `Les coups portés aux héros appliquent un cumul de Verdant Mark pendant ${stackDuration}, jusqu'à ${maxStacks} cumuls. Chaque cumul réduit la ténacité de la cible de ${tenacityPerStack}% (jusqu'à ${tenacityMax}%). Une ténacité négative augmente au contraire la durée des effets de contrôle. Bramble Snap et Wrath of the Grove appliquent aussi ${groveMarkStacks} cumul avant de toucher.`,
-        br: `Acertos em heróis aplicam um acúmulo de Verdant Mark por ${stackDuration}, até ${maxStacks} acúmulos. Cada acúmulo reduz a Tenacidade do alvo em ${tenacityPerStack}% (até ${tenacityMax}%). Tenacidade negativa aumenta a duração dos efeitos de controle. Bramble Snap e Wrath of the Grove também aplicam ${groveMarkStacks} acúmulo antes de acertar.`,
-        vi: `Đòn đánh trúng tướng áp dụng 1 lần cộng dồn Nhiên Ấn trong ${stackDuration}, tối đa ${maxStacks} lần cộng dồn. Mỗi lần cộng dồn giảm ${tenacityPerStack}% kháng khống chế của mục tiêu (tối đa ${tenacityMax}%). Kháng khống chế âm sẽ làm tăng thời gian khống chế. Quật Gai và Thịnh Nộ Rừng Thiêng cũng áp dụng ${groveMarkStacks} lần cộng dồn trước khi đánh trúng.`,
-        id: `Serangan yang mengenai hero menerapkan 1 stack Verdant Mark selama ${stackDuration}, hingga ${maxStacks} stack. Setiap stack mengurangi Ketekunan target sebesar ${tenacityPerStack}% (hingga ${tenacityMax}%). Ketekunan negatif justru akan meningkatkan durasi crowd control. Bramble Snap dan Wrath of the Grove juga menerapkan ${groveMarkStacks} stack sebelum mengenai.`,
-        kr: `영웅을 명중시키면 ${stackDuration} 동안 지속되는 초록의 인장 중첩을 적용하며, 최대 ${maxStacks}중첩까지 쌓입니다. 중첩마다 대상의 강인함을 ${tenacityPerStack}%만큼 감소시킵니다(최대 ${tenacityMax}%). 강인함이 음수가 되면 오히려 군중 제어 지속시간이 증가합니다. 가시덩굴 올가미와 숲의 분노도 명중 전에 ${groveMarkStacks}중첩을 적용합니다.`,
+        en: `Basic attacks and Wrath of the Grove apply ${stacksPerHit} stack of Verdant Mark to enemy heroes for ${stackDuration}, up to ${maxStacks} stacks. Bramble Snap consumes all stacks, extending its <c:root>Root</c:root> for each one.`,
+        ru: `Базовые атаки и Wrath of the Grove накладывают на вражеских героев ${stacksPerHit} заряд Verdant Mark на ${stackDuration}, до ${maxStacks} зарядов. Bramble Snap поглощает все заряды, и каждый из них продлевает <c:root>обездвиживание</c:root>.`,
+        cz: `Základní útoky a Wrath of the Grove aplikují na nepřátelské hrdiny ${stacksPerHit} stack Verdant Mark na ${stackDuration}, maximálně ${maxStacks} stacky. Bramble Snap spotřebuje všechny stacky a každý z nich prodlouží <c:root>zakořenění</c:root>.`,
+        zh: `普通攻击和 Wrath of the Grove 会对敌方英雄施加 ${stacksPerHit} 层 Verdant Mark，持续 ${stackDuration}，最多叠加 ${maxStacks} 层。Bramble Snap 会消耗所有层数，每层都会延长<c:root>禁锢</c:root>时间。`,
+        fr: `Les attaques de base et Wrath of the Grove appliquent ${stacksPerHit} cumul de Verdant Mark aux héros ennemis pendant ${stackDuration}, jusqu'à ${maxStacks} cumuls. Bramble Snap consomme tous les cumuls, chacun prolongeant son <c:root>enracinement</c:root>.`,
+        br: `Ataques básicos e Wrath of the Grove aplicam ${stacksPerHit} acúmulo de Verdant Mark em heróis inimigos por ${stackDuration}, até ${maxStacks} acúmulos. Bramble Snap consome todos os acúmulos, e cada um prolonga o <c:root>enraizamento</c:root>.`,
+        vi: `Đòn đánh thường và Thịnh Nộ Rừng Thiêng áp dụng ${stacksPerHit} cộng dồn Nhiên Ấn lên tướng địch trong ${stackDuration}, tối đa ${maxStacks} cộng dồn. Quật Gai tiêu hao toàn bộ cộng dồn, mỗi cộng dồn kéo dài thời gian <c:root>trói buộc</c:root>.`,
+        id: `Serangan dasar dan Wrath of the Grove menerapkan ${stacksPerHit} stack Verdant Mark pada hero musuh selama ${stackDuration}, hingga ${maxStacks} stack. Bramble Snap mengonsumsi semua stack, dan setiap stack memperpanjang <c:root>root</c:root>.`,
+        kr: `기본 공격과 숲의 분노가 적 영웅에게 ${stackDuration} 동안 지속되는 초록의 인장을 ${stacksPerHit}중첩 적용하며, 최대 ${maxStacks}중첩까지 쌓입니다. 가시덩굴 올가미는 모든 중첩을 소모하며, 중첩마다 <c:root>속박</c:root> 지속시간이 늘어납니다.`,
       }
     }
 

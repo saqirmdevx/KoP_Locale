@@ -24,7 +24,6 @@ import {
   PuppeteerAbilityData,
   PatroklosAbilityData,
   UrielAbilityData,
-  MILISECONDS_IN_SECOND,
   // @ts-ignore
 } from 'shared'
 import { appendSentence } from './passives'
@@ -1244,31 +1243,32 @@ const _getSpellDescriptionLang = (
 
     case SpellList.KARICK_BRAMBLE_SNAP: {
       const physicalDamage = getDamage(KarickAbilityData.BRAMBLE_SNAP_DAMAGE_MOD * damage, Shared.DamageTypes.PHYSICAL)
+      const hasRootTalent = hasTalent(Shared.TALENT.LEFT_UPGRADE, 1)
       const rootDurationMs =
         KarickAbilityData.BRAMBLE_SNAP_ROOT_DURATION +
-        (hasTalent(Shared.TALENT.LEFT_UPGRADE, 1) ? KarickAbilityData.TALENT_T2_LEFT_BRAMBLE_SNAP_ROOT_BONUS : 0)
-      /** The Root carries the magic damage as a per-second rate, so the target only takes the share its duration covers. */
-      const rootSeconds = rootDurationMs / MILISECONDS_IN_SECOND
-      const magicalDamage = getDamage(
-        KarickAbilityData.PASSIVE_VERDANT_MARK_DAMAGE_MOD * abilityPower * rootSeconds,
+        (hasRootTalent ? KarickAbilityData.TALENT_T2_LEFT_BRAMBLE_SNAP_ROOT_BONUS : 0)
+      const rootDurationPerStackMs =
+        KarickAbilityData.BRAMBLE_SNAP_ROOT_DURATION_PER_STACK +
+        (hasRootTalent ? KarickAbilityData.TALENT_T2_LEFT_BRAMBLE_SNAP_ROOT_BONUS_PER_STACK : 0)
+      const magicalDamagePerSecond = getDamage(
+        KarickAbilityData.PASSIVE_VERDANT_MARK_DAMAGE_MOD * abilityPower,
         Shared.DamageTypes.MAGICAL,
-        (KarickAbilityData.PASSIVE_VERDANT_MARK_BASE_DAMAGE_PER_SEC +
-          KarickAbilityData.PASSIVE_VERDANT_MARK_DAMAGE_PER_LEVEL * (level - 1)) *
-          rootSeconds
+        KarickAbilityData.PASSIVE_VERDANT_MARK_BASE_DAMAGE_PER_SEC +
+          KarickAbilityData.PASSIVE_VERDANT_MARK_DAMAGE_PER_LEVEL * (level - 1)
       )
       const rootDuration = getControlDuration(rootDurationMs, 'Root')
-      const groveMarkStacks = KarickAbilityData.PASSIVE_VERDANT_MARK_STACKS_PER_ABILITY
+      const rootDurationPerStack = getControlDuration(rootDurationPerStackMs, 'Root')
 
       return {
-        en: `Karick lashes out with a thornbound strike, applying ${groveMarkStacks} Verdant Mark stack before hitting and instantly dealing ${physicalDamage} in melee range. The target is <c:root>rooted</c:root> for ${rootDuration}, taking ${magicalDamage} over the Root's duration.`,
-        ru: `Карик наносит удар, связанный с шипами, перед попаданием накладывая ${groveMarkStacks} заряд Verdant Mark и мгновенно нанося ${physicalDamage} в ближнем бою. Цель <c:root>обездвиживается</c:root> на ${rootDuration} и получает ${magicalDamage} за время обездвиживания.`,
-        cz: `Karick udeří trnitým výpadem, který před zásahem aplikuje ${groveMarkStacks} stack Verdant Mark a okamžitě způsobí ${physicalDamage} na blízko. Cíl je <c:root>zakořeněn</c:root> na ${rootDuration} a utrpí ${magicalDamage} za dobu trvání zakořenění.`,
-        br: `Karick desfere um golpe envolto em espinhos, aplicando ${groveMarkStacks} acúmulo de Verdant Mark antes de acertar e causando ${physicalDamage} instantaneamente em combate corpo a corpo. O alvo fica <c:root>enraizado</c:root> por ${rootDuration} e sofre ${magicalDamage} durante a duração do enraizamento.`,
-        zh: `Karick 释放一次荆棘缠绕的近战打击，命中前先施加 ${groveMarkStacks} 层 Verdant Mark，并立即造成 ${physicalDamage}。目标被<c:root>缠绕</c:root> ${rootDuration}，并在缠绕期间承受 ${magicalDamage}。`,
-        fr: `Karick assène une frappe liée aux épines, appliquant ${groveMarkStacks} cumul de Verdant Mark avant de toucher et infligeant instantanément ${physicalDamage} au corps à corps. La cible est <c:root>enracinée</c:root> pendant ${rootDuration} et subit ${magicalDamage} sur la durée de l'enracinement.`,
-        vi: `Karick tung đòn phủ gai, áp dụng ${groveMarkStacks} cộng dồn Nhiên Ấn trước khi đánh trúng và ngay lập tức gây ${physicalDamage} tầm cận chiến. Mục tiêu bị <c:root>trói buộc</c:root> trong ${rootDuration} và chịu ${magicalDamage} trong suốt thời gian bị trói buộc.`,
-        id: `Karick mengayunkan serangan berduri, menerapkan ${groveMarkStacks} stack Verdant Mark sebelum mengenai dan langsung memberikan ${physicalDamage} pada jarak dekat. Target di-<c:root>root</c:root> selama ${rootDuration} dan menerima ${magicalDamage} selama durasi root.`,
-        kr: `카릭이 가시로 뒤덮인 일격을 날려 명중 전에 ${groveMarkStacks}중첩의 초록의 인장을 적용하고 근접 범위에 즉시 ${physicalDamage}의 피해를 입힙니다. 대상은 ${rootDuration} 동안 <c:root>속박</c:root>되며 속박 지속시간 동안 ${magicalDamage}의 피해를 받습니다.`,
+        en: `Karick lashes out with a thornbound strike, instantly dealing ${physicalDamage} in melee range. The target is <c:root>rooted</c:root> for ${rootDuration}, taking ${magicalDamagePerSecond} per second. Consumes all Verdant Mark stacks on the target, each extending the Root and its damage by ${rootDurationPerStack}.`,
+        ru: `Карик наносит удар, связанный с шипами, мгновенно нанося ${physicalDamage} в ближнем бою. Цель <c:root>обездвиживается</c:root> на ${rootDuration} и получает ${magicalDamagePerSecond} в секунду. Поглощает все заряды Verdant Mark на цели, каждый из которых продлевает обездвиживание и его урон на ${rootDurationPerStack}.`,
+        cz: `Karick udeří trnitým výpadem a okamžitě způsobí ${physicalDamage} na blízko. Cíl je <c:root>zakořeněn</c:root> na ${rootDuration} a utrpí ${magicalDamagePerSecond} za sekundu. Spotřebuje všechny stacky Verdant Mark na cíli a každý z nich prodlouží zakořenění i jeho poškození o ${rootDurationPerStack}.`,
+        br: `Karick desfere um golpe envolto em espinhos, causando ${physicalDamage} instantaneamente em combate corpo a corpo. O alvo fica <c:root>enraizado</c:root> por ${rootDuration} e sofre ${magicalDamagePerSecond} por segundo. Consome todos os acúmulos de Verdant Mark no alvo, e cada um prolonga o enraizamento e seu dano em ${rootDurationPerStack}.`,
+        zh: `Karick 释放一次荆棘缠绕的近战打击，立即造成 ${physicalDamage}。目标被<c:root>缠绕</c:root> ${rootDuration}，并每秒承受 ${magicalDamagePerSecond}。消耗目标身上所有 Verdant Mark 层数，每层使缠绕及其伤害延长 ${rootDurationPerStack}。`,
+        fr: `Karick assène une frappe liée aux épines, infligeant instantanément ${physicalDamage} au corps à corps. La cible est <c:root>enracinée</c:root> pendant ${rootDuration} et subit ${magicalDamagePerSecond} par seconde. Consomme tous les cumuls de Verdant Mark sur la cible, chacun prolongeant l'enracinement et ses dégâts de ${rootDurationPerStack}.`,
+        vi: `Karick tung đòn phủ gai, ngay lập tức gây ${physicalDamage} tầm cận chiến. Mục tiêu bị <c:root>trói buộc</c:root> trong ${rootDuration} và chịu ${magicalDamagePerSecond} mỗi giây. Tiêu hao toàn bộ cộng dồn Nhiên Ấn trên mục tiêu, mỗi cộng dồn kéo dài trói buộc và sát thương của nó thêm ${rootDurationPerStack}.`,
+        id: `Karick mengayunkan serangan berduri, langsung memberikan ${physicalDamage} pada jarak dekat. Target di-<c:root>root</c:root> selama ${rootDuration} dan menerima ${magicalDamagePerSecond} per detik. Mengonsumsi semua stack Verdant Mark pada target, masing-masing memperpanjang root beserta damage-nya selama ${rootDurationPerStack}.`,
+        kr: `카릭이 가시로 뒤덮인 일격을 날려 근접 범위에 즉시 ${physicalDamage}의 피해를 입힙니다. 대상은 ${rootDuration} 동안 <c:root>속박</c:root>되며 초당 ${magicalDamagePerSecond}의 피해를 받습니다. 대상의 초록의 인장 중첩을 모두 소모하며, 중첩마다 속박과 그 피해가 ${rootDurationPerStack} 연장됩니다.`,
       }
     }
 
@@ -1281,7 +1281,7 @@ const _getSpellDescriptionLang = (
       )
 
       const stunDuration = getStunDuration(KarickAbilityData.WRATH_OF_THE_GROVE_STUN_DURATION)
-      const groveMarkStacks = KarickAbilityData.PASSIVE_VERDANT_MARK_STACKS_PER_ABILITY
+      const groveMarkStacks = KarickAbilityData.PASSIVE_VERDANT_MARK_STACKS_PER_HIT
 
       return {
         en: `Karick casts a living seed before him. After a brief delay, it erupts into towering briars, applying ${groveMarkStacks} Verdant Mark stack before hitting, dealing ${magicalDamage} and <c:stun>stunning</c:stun> enemies for ${stunDuration}.`,
@@ -1441,15 +1441,15 @@ const _getSpellDescriptionLang = (
 
       const withLanceTargets = appendSentence(
         {
-          en: `Uriel creates a Static Field at his location for ${duration}. Enemies inside are <c:leash>leashed</c:leash> (no jumps, dashes or teleports) and slowed by ${slowValue}.<br/><br/>While the field lasts, casting again fires <b>Aether Lance</b> from its center at the closest visible enemy affected by it, prioritizing heroes, dealing ${lanceDamage}. Aether Lance has its own cooldown of ${lanceCooldown}.`,
-          ru: `Уриэль создаёт на своём месте Статическое поле на ${duration}. Враги внутри получают <c:leash>привязь</c:leash> (нельзя прыгать, совершать рывки и телепортироваться) и <c:slow>замедляются</c:slow> на ${slowValue}.<br/><br/>Пока поле активно, повторное применение выпускает из его центра <b>Эфирное копьё</b> в ближайшего видимого врага под его действием (герои в приоритете), нанося ${lanceDamage}. У Эфирного копья своя перезарядка: ${lanceCooldown}.`,
-          cz: `Uriel na svém místě vytvoří Statické pole na ${duration}. Nepřátelé uvnitř jsou <c:leash>připoutáni</c:leash> (nemohou skákat, provádět výpady ani se teleportovat) a zpomaleni o ${slowValue}.<br/><br/>Dokud pole trvá, opětovné seslání vystřelí z jeho středu <b>Éterické kopí</b> na nejbližšího viditelného zasaženého nepřítele (hrdinové mají přednost) a způsobí ${lanceDamage}. Éterické kopí má vlastní přebíjení ${lanceCooldown}.`,
-          br: `Uriel cria um Campo Estático em sua posição por ${duration}. Inimigos dentro dele sofrem <c:leash>amarra</c:leash> (sem saltos, avanços ou teletransportes) e ficam ${slowValue} mais lentos.<br/><br/>Enquanto o campo durar, conjurar novamente dispara a <b>Lança de Éter</b> do centro dele no inimigo afetado visível mais próximo, priorizando heróis e causando ${lanceDamage}. A Lança de Éter tem recarga própria de ${lanceCooldown}.`,
-          zh: `烏列爾在自身位置製造靜電力場，持續 ${duration}。場內的敵人受到<c:leash>牽制</c:leash>（無法跳躍、衝刺或傳送），並<c:slow>減速</c:slow> ${slowValue}。<br/><br/>力場存在期間，再次施放會從力場中心向受其影響的最近可見敵人發射<b>以太長槍</b>（優先攻擊英雄），造成 ${lanceDamage}。以太長槍有獨立的冷卻時間：${lanceCooldown}。`,
-          fr: `Uriel crée un Champ statique à sa position pendant ${duration}. Les ennemis à l'intérieur sont <c:leash>entravés</c:leash> (ni saut, ni ruée, ni téléportation) et <c:slow>ralentis</c:slow> de ${slowValue}.<br/><br/>Tant que le champ est actif, relancer la compétence tire depuis son centre une <b>Lance d'éther</b> sur l'ennemi affecté visible le plus proche, en priorité un héros, infligeant ${lanceDamage}. La Lance d'éther a son propre temps de recharge de ${lanceCooldown}.`,
-          vi: `Uriel tạo một Trường Tĩnh Điện tại vị trí của mình trong ${duration}. Kẻ địch bên trong bị <c:leash>xiềng xích</c:leash> (không thể nhảy, lướt hay dịch chuyển) và bị làm chậm ${slowValue}.<br/><br/>Khi trường còn tồn tại, dùng lại kỹ năng sẽ bắn <b>Thương Aether</b> từ tâm trường vào kẻ địch gần nhất đang bị ảnh hưởng và có thể nhìn thấy, ưu tiên tướng, gây ${lanceDamage}. Thương Aether có thời gian hồi riêng là ${lanceCooldown}.`,
-          id: `Uriel menciptakan Static Field di posisinya selama ${duration}. Musuh di dalamnya terkena <c:leash>leash</c:leash> (tidak bisa melompat, dash, atau teleport) dan diperlambat sebesar ${slowValue}.<br/><br/>Selama field aktif, memakai skill ini lagi menembakkan <b>Aether Lance</b> dari pusatnya ke musuh terdekat yang terlihat dan terkena efeknya, dengan prioritas hero, memberikan ${lanceDamage}. Aether Lance memiliki cooldown sendiri selama ${lanceCooldown}.`,
-          kr: `우리엘이 자신의 위치에 ${duration} 동안 정전기장을 생성합니다. 안에 있는 적은 <c:leash>구속</c:leash>되어 점프, 돌진, 순간이동을 할 수 없고, ${slowValue}만큼 둔화됩니다.<br/><br/>정전기장이 유지되는 동안 다시 사용하면 정전기장 중심에서 영향을 받는 가장 가까운 보이는 적(영웅 우선)에게 <b>에테르 창</b>을 발사해 ${lanceDamage}의 피해를 입힙니다. 에테르 창의 재사용 대기시간은 별도로 ${lanceCooldown}입니다.`,
+          en: `Uriel creates a Static Field at his location for ${duration}. Enemies inside are <c:leash>leashed</c:leash> (no dashes or teleports) and slowed by ${slowValue}.<br/><br/>While the field lasts, casting again fires <b>Aether Lance</b> from its center at the closest visible enemy affected by it, prioritizing heroes, dealing ${lanceDamage}. Aether Lance has its own cooldown of ${lanceCooldown}.`,
+          ru: `Уриэль создаёт на своём месте Статическое поле на ${duration}. Враги внутри получают <c:leash>привязь</c:leash> (нельзя совершать рывки и телепортироваться) и <c:slow>замедляются</c:slow> на ${slowValue}.<br/><br/>Пока поле активно, повторное применение выпускает из его центра <b>Эфирное копьё</b> в ближайшего видимого врага под его действием (герои в приоритете), нанося ${lanceDamage}. У Эфирного копья своя перезарядка: ${lanceCooldown}.`,
+          cz: `Uriel na svém místě vytvoří Statické pole na ${duration}. Nepřátelé uvnitř jsou <c:leash>připoutáni</c:leash> (nemohou provádět výpady ani se teleportovat) a zpomaleni o ${slowValue}.<br/><br/>Dokud pole trvá, opětovné seslání vystřelí z jeho středu <b>Éterické kopí</b> na nejbližšího viditelného zasaženého nepřítele (hrdinové mají přednost) a způsobí ${lanceDamage}. Éterické kopí má vlastní přebíjení ${lanceCooldown}.`,
+          br: `Uriel cria um Campo Estático em sua posição por ${duration}. Inimigos dentro dele sofrem <c:leash>amarra</c:leash> (sem avanços ou teletransportes) e ficam ${slowValue} mais lentos.<br/><br/>Enquanto o campo durar, conjurar novamente dispara a <b>Lança de Éter</b> do centro dele no inimigo afetado visível mais próximo, priorizando heróis e causando ${lanceDamage}. A Lança de Éter tem recarga própria de ${lanceCooldown}.`,
+          zh: `烏列爾在自身位置製造靜電力場，持續 ${duration}。場內的敵人受到<c:leash>牽制</c:leash>（無法衝刺或傳送），並<c:slow>減速</c:slow> ${slowValue}。<br/><br/>力場存在期間，再次施放會從力場中心向受其影響的最近可見敵人發射<b>以太長槍</b>（優先攻擊英雄），造成 ${lanceDamage}。以太長槍有獨立的冷卻時間：${lanceCooldown}。`,
+          fr: `Uriel crée un Champ statique à sa position pendant ${duration}. Les ennemis à l'intérieur sont <c:leash>entravés</c:leash> (ni ruée, ni téléportation) et <c:slow>ralentis</c:slow> de ${slowValue}.<br/><br/>Tant que le champ est actif, relancer la compétence tire depuis son centre une <b>Lance d'éther</b> sur l'ennemi affecté visible le plus proche, en priorité un héros, infligeant ${lanceDamage}. La Lance d'éther a son propre temps de recharge de ${lanceCooldown}.`,
+          vi: `Uriel tạo một Trường Tĩnh Điện tại vị trí của mình trong ${duration}. Kẻ địch bên trong bị <c:leash>xiềng xích</c:leash> (không thể lướt hay dịch chuyển) và bị làm chậm ${slowValue}.<br/><br/>Khi trường còn tồn tại, dùng lại kỹ năng sẽ bắn <b>Thương Aether</b> từ tâm trường vào kẻ địch gần nhất đang bị ảnh hưởng và có thể nhìn thấy, ưu tiên tướng, gây ${lanceDamage}. Thương Aether có thời gian hồi riêng là ${lanceCooldown}.`,
+          id: `Uriel menciptakan Static Field di posisinya selama ${duration}. Musuh di dalamnya terkena <c:leash>leash</c:leash> (tidak bisa dash atau teleport) dan diperlambat sebesar ${slowValue}.<br/><br/>Selama field aktif, memakai skill ini lagi menembakkan <b>Aether Lance</b> dari pusatnya ke musuh terdekat yang terlihat dan terkena efeknya, dengan prioritas hero, memberikan ${lanceDamage}. Aether Lance memiliki cooldown sendiri selama ${lanceCooldown}.`,
+          kr: `우리엘이 자신의 위치에 ${duration} 동안 정전기장을 생성합니다. 안에 있는 적은 <c:leash>구속</c:leash>되어 돌진과 순간이동을 할 수 없고, ${slowValue}만큼 둔화됩니다.<br/><br/>정전기장이 유지되는 동안 다시 사용하면 정전기장 중심에서 영향을 받는 가장 가까운 보이는 적(영웅 우선)에게 <b>에테르 창</b>을 발사해 ${lanceDamage}의 피해를 입힙니다. 에테르 창의 재사용 대기시간은 별도로 ${lanceCooldown}입니다.`,
         },
         {
           en: ` Aether Lance hits up to ${lanceTargets} targets.`,

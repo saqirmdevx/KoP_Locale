@@ -1502,6 +1502,7 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
         KarickAbilityData.TALENT_T1_RIGHT_BRIAR_CONNECTION_COOLDOWN_REDUCTION
       )
       const brambleSnapRootBonus = toSecRaw(KarickAbilityData.TALENT_T2_LEFT_BRAMBLE_SNAP_ROOT_BONUS)
+      const brambleSnapRootBonusPerStack = toSecRaw(KarickAbilityData.TALENT_T2_LEFT_BRAMBLE_SNAP_ROOT_BONUS_PER_STACK)
 
       const additionalWrathDelay = toSec(KarickAbilityData.TALENT_T2_RIGHT_WRATH_OF_THE_GROVE_ADDITIONAL_DELAY)
       const additionalWrathMod = fixed(KarickAbilityData.TALENT_T2_RIGHT_WRATH_OF_THE_GROVE_ADDITIONAL_MOD * 100, 0)
@@ -1568,6 +1569,17 @@ const getHeroTalents = (hero: Shared.HEROES): ILocaleHeroTalent => {
             vi: `Quật Gai +${brambleSnapRootBonus}s trói buộc`,
             id: `Bramble Snap: root +${brambleSnapRootBonus}s`,
             kr: `가시덩굴 올가미 속박 +${brambleSnapRootBonus}초`,
+          },
+          description: {
+            en: `Increases Bramble Snap's base <c:root>Root</c:root> duration by ${brambleSnapRootBonus}s and the duration per consumed Verdant Mark stack by ${brambleSnapRootBonusPerStack}s.`,
+            ru: `Увеличивает базовую длительность <c:root>обездвиживания</c:root> Bramble Snap на ${brambleSnapRootBonus}с, а длительность за каждый поглощённый заряд Verdant Mark — на ${brambleSnapRootBonusPerStack}с.`,
+            cz: `Zvyšuje základní dobu <c:root>zakořenění</c:root> Bramble Snap o ${brambleSnapRootBonus}s a dobu za každý spotřebovaný stack Verdant Mark o ${brambleSnapRootBonusPerStack}s.`,
+            br: `Aumenta a duração base do <c:root>enraizamento</c:root> de Bramble Snap em ${brambleSnapRootBonus}s e a duração por acúmulo de Verdant Mark consumido em ${brambleSnapRootBonusPerStack}s.`,
+            zh: `Bramble Snap 的基础<c:root>禁锢</c:root>时间增加 ${brambleSnapRootBonus}秒，每消耗一层 Verdant Mark 的额外时间增加 ${brambleSnapRootBonusPerStack}秒。`,
+            fr: `Augmente la durée de base de l'<c:root>enracinement</c:root> de Bramble Snap de ${brambleSnapRootBonus}s et la durée par cumul de Verdant Mark consommé de ${brambleSnapRootBonusPerStack}s.`,
+            vi: `Tăng thời gian <c:root>trói buộc</c:root> cơ bản của Quật Gai thêm ${brambleSnapRootBonus}s và thời gian cho mỗi cộng dồn Nhiên Ấn bị tiêu hao thêm ${brambleSnapRootBonusPerStack}s.`,
+            id: `Menambah durasi dasar <c:root>root</c:root> Bramble Snap sebesar ${brambleSnapRootBonus}s dan durasi per stack Verdant Mark yang dikonsumsi sebesar ${brambleSnapRootBonusPerStack}s.`,
+            kr: `가시덩굴 올가미의 기본 <c:root>속박</c:root> 지속시간이 ${brambleSnapRootBonus}초, 소모한 초록의 인장 중첩당 지속시간이 ${brambleSnapRootBonusPerStack}초 증가합니다.`,
           },
         },
 
