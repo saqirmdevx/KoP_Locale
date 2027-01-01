@@ -764,6 +764,17 @@ export const collection: { [key in LOCALE]?: { [key in string]: string } } = {
     id: 'Tampilkan kroma',
     kr: '크로마 표시',
   },
+  [LOCALE.COLLECTION_TEST_SKIN]: {
+    en: 'Test skin',
+    br: 'Testar skin',
+    cz: 'Vyzkoušet skin',
+    ru: 'Испытать облик',
+    fr: 'Tester le skin',
+    zh: '試用造型',
+    vi: 'Thử trang phục',
+    id: 'Coba skin',
+    kr: '스킨 체험',
+  },
   [LOCALE.INVENTORY_QUICK_CHAT_HELP]: {
     en: 'Select a slot, then pick a message or emote. Changes are saved automatically. Keys can be changed in Settings.',
     br: 'Escolha um espaço e depois uma mensagem ou emote. As alterações são salvas automaticamente. As teclas podem ser alteradas nas Configurações.',
